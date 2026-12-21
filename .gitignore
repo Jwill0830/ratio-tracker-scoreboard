@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/*.db
+data/*.db*
+data/*.sqlite
+.env
+.admin-api-key
+*.log
+.DS_Store
