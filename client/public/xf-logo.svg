@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="xf-bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171D2B"/>
+      <stop offset="100%" stop-color="#0B0F17"/>
+    </linearGradient>
+    <linearGradient id="xf-stroke" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E58B"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Beveled shield tile -->
+  <path d="M44 16H212L240 44V212L212 240H44L16 212V44L44 16Z" fill="url(#xf-bg)" stroke="url(#xf-stroke)" stroke-width="6"/>
+  <!-- Top emerald telemetry accent bar -->
+  <rect x="64" y="34" width="128" height="6" rx="3" fill="#00E58B" opacity="0.9"/>
+  <!-- Geometric X -->
+  <path d="M52 72H83L103 111L123 72H152L118 131L154 192H123L102 151L81 192H50L86 130L52 72Z" fill="#00E58B"/>
+  <!-- Geometric F -->
+  <path d="M158 72H214V96H184V121H209V145H184V192H158V72Z" fill="#F8FAFC"/>
+  <!-- Bottom corner cut indicator -->
+  <path d="M198 220L220 198V212L212 220H198Z" fill="#00E58B"/>
+</svg>

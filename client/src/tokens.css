@@ -1,0 +1,43 @@
+:root {
+  /* Surfaces & Ink */
+  --xf-bg-canvas: #080A0F;
+  --xf-bg-surface: #10141D;
+  --xf-bg-elevated: #171D2B;
+  --xf-border-subtle: #222A3C;
+  --xf-border-strong: #334155;
+  --xf-text-primary: #F8FAFC;
+  --xf-text-secondary: #94A3B8;
+  --xf-text-muted: #64748B;
+
+  /* Brand & Event Accents */
+  --xf-brand-emerald: #00E58B;
+  --xf-brand-cyan: #38BDF8;
+  --xf-ratio-crimson: #F43F5E;
+  --xf-ratio-violet: #A855F7;
+  --xf-dunk-gold: #F59E0B;
+
+  /* 0-100 Grade Tiers */
+  --xf-tier-elite: #00E58B;
+  --xf-tier-elite-ink: #04150E;
+  --xf-tier-allpro: #38BDF8;
+  --xf-tier-allpro-ink: #04131D;
+  --xf-tier-starter: #A3E635;
+  --xf-tier-starter-ink: #101904;
+  --xf-tier-average: #FACC15;
+  --xf-tier-average-ink: #1C1603;
+  --xf-tier-belowavg: #FB923C;
+  --xf-tier-belowavg-ink: #1E0E03;
+  --xf-tier-poor: #F43F5E;
+  --xf-tier-poor-ink: #FFFFFF;
+
+  /* Typography */
+  --xf-font-display: 'Barlow Condensed', 'Oswald', 'Arial Narrow', sans-serif;
+  --xf-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --xf-font-mono: 'JetBrains Mono', 'Inter', monospace;
+
+  /* Radii */
+  --xf-radius-card: 16px;
+  --xf-radius-module: 12px;
+  --xf-radius-tile: 10px;
+  --xf-radius-pill: 999px;
+}
