@@ -69,9 +69,29 @@ export function formatCompact(num) {
   return String(Math.round(n));
 }
 
+/** Viewer-facing Engagement Rate: plain percent, no eng/view jargon. */
+export function formatEngagementRate(rawEe) {
+  if (rawEe === undefined || rawEe === null || rawEe === '') return '—';
+  const n = Number(rawEe);
+  if (!Number.isFinite(n)) return '—';
+  return `${(n * 100).toFixed(1)}%`;
+}
+
+function rewriteFeedMetric(metric) {
+  const label = String(metric?.label ?? '');
+  let value = metric?.value;
+  if (typeof value === 'string') {
+    value = value.replace(/\s*eng\/view\b/gi, '').trim() || '—';
+  }
+  if (/^(efficiency|engagement rate)$/i.test(label)) {
+    return { label: 'Engagement Rate', value: value ?? '—' };
+  }
+  return { label, value: value ?? '—' };
+}
+
 export function buildFeedCardMetrics(row, positionSlug = '') {
   if (Array.isArray(row.feed_card_metrics_json) && row.feed_card_metrics_json.length === 3) {
-    return row.feed_card_metrics_json;
+    return row.feed_card_metrics_json.map(rewriteFeedMetric);
   }
   const sub = row.subgrades_json || {};
   const raw = row.raw_metrics_json || {};
@@ -85,8 +105,7 @@ export function buildFeedCardMetrics(row, positionSlug = '') {
     const oidPct = raw.oid !== undefined ? `${(Number(raw.oid) * 100).toFixed(1)}%` : (sub.oid !== undefined ? Number(sub.oid).toFixed(1) : '—');
     thirdMetric = { label: 'Dunk Rate', value: oidPct };
   } else if (totalRatios === 0) {
-    const eePct = raw.ee !== undefined ? `${(Number(raw.ee) * 100).toFixed(1)}% eng/view` : '—';
-    thirdMetric = { label: 'Efficiency', value: eePct };
+    thirdMetric = { label: 'Engagement Rate', value: formatEngagementRate(raw.ee) };
   } else {
     thirdMetric = { label: 'Ratio Record', value: ratioWl };
   }

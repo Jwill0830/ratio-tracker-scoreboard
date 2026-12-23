@@ -10,14 +10,59 @@ function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
-/** Drop emoji / non-BMP glyphs that resvg cannot paint (they render as empty tofu boxes). */
+const GRADE_BOX_LEFT = 834;
+const GRADE_BOX_CLEARANCE = 28;
+const NAME_MAX_RIGHT = GRADE_BOX_LEFT - GRADE_BOX_CLEARANCE;
+const NAME_MAX_WIDTH = NAME_MAX_RIGHT - 56;
+
+/** Drop emoji / pictographs that resvg cannot paint (they render as empty tofu boxes). */
 export function sanitizeDisplayName(str) {
   return String(str ?? '')
+    .replace(/\p{Extended_Pictographic}|\p{Emoji_Presentation}|[\u2600-\u27BF\uFE00-\uFE0F\u200D\u20E3]/gu, '')
+    .replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '')
     .replace(/[\u{10000}-\u{10FFFF}]/gu, '')
-    .replace(/[\uFE0E\uFE0F\u200D]/g, '')
-    .replace(/[\u2600-\u27BF]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Conservative width for fallback sans fonts (Barlow Condensed may be missing). */
+function estimateTextWidth(text, fontSize, factor = 0.62) {
+  return String(text ?? '').length * fontSize * factor;
+}
+
+function fitDisplayName(name, maxWidth = NAME_MAX_WIDTH) {
+  const raw = String(name ?? '');
+  let fontSize = 68;
+  const minSize = 40;
+  while (fontSize > minSize && estimateTextWidth(raw, fontSize) > maxWidth) {
+    fontSize -= 2;
+  }
+  if (estimateTextWidth(raw, fontSize) <= maxWidth) {
+    return { text: raw, fontSize };
+  }
+  const ellipsis = '…';
+  let cut = raw;
+  while (cut.length > 1 && estimateTextWidth(`${cut}${ellipsis}`, fontSize) > maxWidth) {
+    cut = cut.slice(0, -1);
+  }
+  return { text: `${cut.trimEnd()}${ellipsis}`, fontSize };
+}
+
+function fitSubtitle(subtitle, maxWidth) {
+  const raw = String(subtitle ?? '');
+  let fontSize = 22;
+  while (fontSize > 16 && estimateTextWidth(raw, fontSize, 0.56) > maxWidth) {
+    fontSize -= 1;
+  }
+  if (estimateTextWidth(raw, fontSize, 0.56) <= maxWidth) {
+    return { text: raw, fontSize };
+  }
+  const ellipsis = '…';
+  let cut = raw;
+  while (cut.length > 1 && estimateTextWidth(`${cut}${ellipsis}`, fontSize, 0.56) > maxWidth) {
+    cut = cut.slice(0, -1);
+  }
+  return { text: `${cut.trimEnd()}${ellipsis}`, fontSize };
 }
 
 function cleanHostUrl(pathSuffix = '') {
@@ -71,11 +116,17 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
     : [
         { label: 'Median Views', value: '—' },
         { label: 'Reach Punch', value: '—' },
-        { label: 'Efficiency', value: '—' },
+        { label: 'Engagement Rate', value: '—' },
       ];
 
   const handle = account.username || account.handle || 'unknown';
   const displayName = sanitizeDisplayName(account.display_name || `@${handle}`) || `@${handle}`;
+  const fittedName = fitDisplayName(displayName);
+  const subtitleMaxBeside = NAME_MAX_RIGHT - subtitleX;
+  const subtitleFitsBeside = estimateTextWidth(subtitle, 22, 0.56) <= subtitleMaxBeside;
+  const fittedSubtitle = fitSubtitle(subtitle, subtitleFitsBeside ? subtitleMaxBeside : NAME_MAX_WIDTH);
+  const subtitleDrawX = subtitleFitsBeside ? subtitleX : 56;
+  const subtitleDrawY = subtitleFitsBeside ? 330 : 376;
   const posName = account.position_display_name || (isLite ? 'On-Demand Lite Grade' : 'XFocus Profile');
   const followers = account.followers_count ? `${formatCompact(account.followers_count)} followers` : '';
   const rankBadge = isQualified && gradeRow?.rank_position
@@ -91,7 +142,7 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
     const valueSize = metricValueFontSize(value);
     return `
       <rect x="${x}" y="438" width="352" height="148" rx="12" fill="${c.bg.elevated}" stroke="${c.border.subtle}" stroke-width="1.5"/>
-      <text x="${x + 22}" y="484" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="0.5">${esc(m.label.toUpperCase())}</text>
+      <text x="${x + 22}" y="484" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="${String(m.label).length > 14 ? 18 : 22}" font-weight="600" letter-spacing="0.5">${esc(m.label.toUpperCase())}</text>
       <text x="${x + 22}" y="550" fill="${c.text.primary}" font-family="Inter, Barlow Condensed, sans-serif" font-size="${valueSize}" font-weight="800">${esc(value)}</text>
     `;
   }).join('');
@@ -109,13 +160,13 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
   <text x="962" y="85" text-anchor="middle" fill="${c.text.primary}" font-family="Inter, sans-serif" font-size="19" font-weight="700" letter-spacing="0.8">${esc(rankBadge)}</text>
 
   <!-- Identity (Left) -->
-  <text x="56" y="205" fill="${c.text.primary}" font-family="Barlow Condensed, Inter, sans-serif" font-size="68" font-weight="800">${esc(displayName.slice(0, 22))}</text>
+  <text x="56" y="205" fill="${c.text.primary}" font-family="Barlow Condensed, Inter, sans-serif" font-size="${fittedName.fontSize}" font-weight="800">${esc(fittedName.text)}</text>
   <text x="56" y="256" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="30" font-weight="500">@${esc(handle)}${followers ? `  ·  ${esc(followers)}` : ''}</text>
 
   <!-- Status / Tier Pill -->
   <rect x="56" y="294" width="${pillWidth}" height="54" rx="27" fill="${tier.fill}"/>
   <text x="${56 + pillWidth / 2}" y="${pillFontSize < 30 ? 329 : 330}" text-anchor="middle" fill="${tier.text}" font-family="Barlow Condensed, Inter, sans-serif" font-size="${pillFontSize}" font-weight="800" letter-spacing="1.2">${esc(pillLabel)}</text>
-  <text x="${subtitleX}" y="330" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="22" font-weight="500">${esc(subtitle)}</text>
+  <text x="${subtitleDrawX}" y="${subtitleDrawY}" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="${fittedSubtitle.fontSize}" font-weight="500">${esc(fittedSubtitle.text)}</text>
 
   <!-- Hero Grade Box (Right) -->
   <rect x="834" y="138" width="310" height="252" rx="16" fill="${c.bg.elevated}" stroke="${tier.fill}" stroke-width="3"/>

@@ -1,7 +1,7 @@
 const PILLARS = [
   {
-    name: 'Engagement Efficiency',
-    body: 'Weighted engagement per view: (1× Likes + 2.5× Bookmarks + 3× Reposts + 2× Quotes) ÷ Views. This measures how strongly viewers react to every impression.',
+    name: 'Engagement Rate (Engagement Efficiency)',
+    body: 'Engagement Rate, also called Engagement Efficiency, is weighted engagements ÷ views: (1× Likes + 2.5× Bookmarks + 3× Reposts + 2× Quotes) ÷ Views. Profile cards show this as a plain percent such as 2.2%. This measures how strongly viewers react to every impression.',
   },
   {
     name: 'Reach Punch',
@@ -133,7 +133,7 @@ export default function Methodology() {
           <thead>
             <tr>
               <th scope="col">Position Group</th>
-              <th scope="col">Efficiency</th>
+              <th scope="col">Engagement Rate</th>
               <th scope="col">Reach Punch</th>
               <th scope="col">Approval</th>
               <th scope="col">Ratio Record</th>
