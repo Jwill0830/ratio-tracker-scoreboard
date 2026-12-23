@@ -3,7 +3,7 @@
  "generated_at": "2026-12-22T06:22:00Z",
  "verified_source": "x_public_read_api_live",
  "total_positions": 13,
- "total_accounts": 199,
+ "total_accounts": 196,
  "pull_day_convention": "0=Sunday, 1=Monday, 2=Tuesday, 3=Wednesday, 4=Thursday, 5=Friday, 6=Saturday (UTC)",
  "ideological_parity_audit": {
   "politicians": {
@@ -762,7 +762,7 @@
   },
   {
    "x_user_id": "5943622",
-   "display_name": "Marc Andreessen \ud83c\uddfa\ud83c\uddf8",
+   "display_name": "Marc Andreessen 🇺🇸",
    "position_slug": "tech-founders",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1820716712234303489/9GpKDZjq_normal.jpg",
@@ -1049,24 +1049,6 @@
    "snapshot_at": "2026-12-23T07:15:36Z"
   },
   {
-   "x_user_id": "40927173",
-   "display_name": "New York Yankees",
-   "position_slug": "sports-teams",
-   "verified_type": "business",
-   "profile_image_url": "https://pbs.twimg.com/profile_images/1853415774305579008/G6w4o3gX_normal.jpg",
-   "followers_count": 4051038,
-   "following_count": 342,
-   "tweet_count": 61569,
-   "listed_count": 13423,
-   "pull_day_of_week": 2,
-   "live_sweep_tier": 1,
-   "ideological_lane": null,
-   "is_active": true,
-   "username": "Yankees",
-   "profile_image_url_400": "https://pbs.twimg.com/profile_images/1853415774305579008/G6w4o3gX_400x400.jpg",
-   "snapshot_at": "2026-12-23T07:15:36Z"
-  },
-  {
    "x_user_id": "18139461",
    "display_name": "Boston Celtics",
    "position_slug": "sports-teams",
@@ -1103,24 +1085,6 @@
    "snapshot_at": "2026-12-23T07:15:36Z"
   },
   {
-   "x_user_id": "23043294",
-   "display_name": "Los Angeles Dodgers",
-   "position_slug": "sports-teams",
-   "verified_type": "business",
-   "profile_image_url": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_normal.jpg",
-   "followers_count": 3160205,
-   "following_count": 398,
-   "tweet_count": 151014,
-   "listed_count": 10331,
-   "pull_day_of_week": 2,
-   "live_sweep_tier": 1,
-   "ideological_lane": null,
-   "is_active": true,
-   "username": "Dodgers",
-   "profile_image_url_400": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_400x400.jpg",
-   "snapshot_at": "2026-12-23T07:15:36Z"
-  },
-  {
    "x_user_id": "20265254",
    "display_name": "NEW YORK KNICKS",
    "position_slug": "sports-teams",
@@ -1154,24 +1118,6 @@
    "is_active": true,
    "username": "Chiefs",
    "profile_image_url_400": "https://pbs.twimg.com/profile_images/2007106813859184640/FWg8XWsT_400x400.jpg",
-   "snapshot_at": "2026-12-23T07:15:36Z"
-  },
-  {
-   "x_user_id": "39367703",
-   "display_name": "New York Mets",
-   "position_slug": "sports-teams",
-   "verified_type": "business",
-   "profile_image_url": "https://pbs.twimg.com/profile_images/2117318618186682368/xbGAfJqm_normal.jpg",
-   "followers_count": 1554686,
-   "following_count": 1798,
-   "tweet_count": 96307,
-   "listed_count": 8023,
-   "pull_day_of_week": 2,
-   "live_sweep_tier": 1,
-   "ideological_lane": null,
-   "is_active": true,
-   "username": "Mets",
-   "profile_image_url_400": "https://pbs.twimg.com/profile_images/2117318618186682368/xbGAfJqm_400x400.jpg",
    "snapshot_at": "2026-12-23T07:15:36Z"
   },
   {
@@ -1374,7 +1320,7 @@
   },
   {
    "x_user_id": "59553554",
-   "display_name": "Wendy\u2019s",
+   "display_name": "Wendy’s",
    "position_slug": "brands",
    "verified_type": "business",
    "profile_image_url": "https://pbs.twimg.com/profile_images/2125660395092213760/uPnYDNQG_normal.jpg",
@@ -1500,7 +1446,7 @@
   },
   {
    "x_user_id": "1043185714437992449",
-   "display_name": "Catturd \u2122",
+   "display_name": "Catturd ™",
    "position_slug": "reply-guys",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1043187066832650240/6iaOQ7xL_normal.jpg",
@@ -1590,7 +1536,7 @@
   },
   {
    "x_user_id": "1297651178256257024",
-   "display_name": "Autism Capital \ud83e\udde9",
+   "display_name": "Autism Capital 🧩",
    "position_slug": "reply-guys",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/2127098801534238720/gltmReaJ_normal.jpg",
@@ -1608,7 +1554,7 @@
   },
   {
    "x_user_id": "1355945100216573952",
-   "display_name": "Sir Doge of the Coin \u2694\ufe0f",
+   "display_name": "Sir Doge of the Coin ⚔️",
    "position_slug": "reply-guys",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1608804759258939392/7z_cf2bb_normal.jpg",
@@ -1788,7 +1734,7 @@
   },
   {
    "x_user_id": "68746721",
-   "display_name": "Fran\u00e7ois Chollet",
+   "display_name": "François Chollet",
    "position_slug": "ai-researchers",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/2006806326140350470/Kd5oZv-f_normal.jpg",
@@ -2688,7 +2634,7 @@
   },
   {
    "x_user_id": "1115495508519182336",
-   "display_name": "Culture Crave \ud83c\udf7f",
+   "display_name": "Culture Crave 🍿",
    "position_slug": "breaking-news",
    "verified_type": "business",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1852843670455918593/s4KQ-54f_normal.jpg",
@@ -2940,7 +2886,7 @@
   },
   {
    "x_user_id": "18812728",
-   "display_name": "Andrew Schulz \ud83d\udc51HEZI",
+   "display_name": "Andrew Schulz 👑HEZI",
    "position_slug": "podcasters",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1082514379176923136/dzlt77WJ_normal.jpg",
@@ -3192,7 +3138,7 @@
   },
   {
    "x_user_id": "1040214455525797888",
-   "display_name": "Speed\u2b50\ufe0f",
+   "display_name": "Speed⭐️",
    "position_slug": "creators",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1362579425804644353/8L3BctZn_normal.jpg",
@@ -3372,7 +3318,7 @@
   },
   {
    "x_user_id": "902926941413453824",
-   "display_name": "CZ \ud83d\udd36 BNB",
+   "display_name": "CZ 🔶 BNB",
    "position_slug": "crypto-web3",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/2041696316451909632/7K4xEnRE_normal.jpg",
@@ -3462,7 +3408,7 @@
   },
   {
    "x_user_id": "702654540387127296",
-   "display_name": "Hayden Adams \ud83e\udd84",
+   "display_name": "Hayden Adams 🦄",
    "position_slug": "crypto-web3",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1988767491254857728/ISVZrouR_normal.jpg",
@@ -3498,7 +3444,7 @@
   },
   {
    "x_user_id": "339061487",
-   "display_name": "Anthony Pompliano \ud83c\udf2a",
+   "display_name": "Anthony Pompliano 🌪",
    "position_slug": "crypto-web3",
    "verified_type": "blue",
    "profile_image_url": "https://pbs.twimg.com/profile_images/1547787118243561478/PxWzJo1H_normal.jpg",
@@ -3570,7 +3516,7 @@
   },
   {
    "x_user_id": "313724502",
-   "display_name": "sassal.eth/acc \ud83e\udd87\ud83d\udd0a",
+   "display_name": "sassal.eth/acc 🦇🔊",
    "position_slug": "crypto-web3",
    "verified_type": "none",
    "profile_image_url": "https://pbs.twimg.com/profile_images/2078790985698725888/GvDDS4Vo_normal.jpg",
@@ -3858,10 +3804,6 @@
    "14379660",
    "4939401"
   ],
-  "offseason_x_user_ids": [
-   "40927173",
-   "23043294",
-   "39367703"
-  ]
+  "offseason_x_user_ids": []
  }
 }

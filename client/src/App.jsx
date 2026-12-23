@@ -203,7 +203,7 @@ export default function App() {
           <>
             <section className="hero">
               <h1>PRO-GRADE ANALYTICS FOR X.</h1>
-              <p>0–100 grades across 13 position groups and 195 tracked accounts. Signal over follower count — anchored at <strong>65 = position avg</strong>.</p>
+              <p>0–100 grades across 13 position groups and 130 in-season tracked accounts. Signal over follower count — anchored at <strong>65 = position avg</strong>.</p>
               <form className="grade-form" onSubmit={submitGradeLookup}>
                 <input className="input" placeholder="Grade any X handle (e.g. Chiefs, tobi, sama)" value={handleInput} onChange={(e) => setHandleInput(e.target.value)} />
                 <button className="btn" type="submit">Grade Handle</button>
@@ -212,7 +212,7 @@ export default function App() {
 
             <div className="section-title">
               <h2>13 POSITION GROUPS</h2>
-              <span className="muted">195 verified accounts</span>
+              <span className="muted">130 in-season accounts</span>
             </div>
             <div className="pills">
               {positions.map((p) => (
@@ -280,7 +280,7 @@ export default function App() {
             {loading && <div className="muted">Loading profile...</div>}
             {!loading && profile?.notFound && (
               <div>
-                <h2 className="display-font">@{userMatch[1]} is not on the 195-account roster yet.</h2>
+                <h2 className="display-font">@{userMatch[1]} is not on the current XFocus slate yet.</h2>
                 <p className="muted">Run an on-demand Lite Grade instead:</p>
                 <button className="btn" onClick={() => onNav(`/grade/${userMatch[1]}`)}>Run Lite Grade for @{userMatch[1]}</button>
               </div>
@@ -376,7 +376,7 @@ export default function App() {
             {loading && <div className="muted">Checking roster & cache...</div>}
             {!loading && liteResult?.status === 'ready' && (
               <>
-                <p className="muted">Source: {liteResult.source === 'roster' ? 'Official 195-account XFocus roster (instant)' : '24h Lite Grade cache'}</p>
+                <p className="muted">Source: {liteResult.source === 'roster' ? 'Official XFocus roster (instant)' : '24h Lite Grade cache'}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                   <GradeBadge grade={liteResult.grade?.overall_grade} isQualified={liteResult.grade?.is_qualified} tierBadge={liteResult.grade?.tier_badge} />
                   {liteResult.source === 'roster' && (

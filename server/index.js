@@ -101,7 +101,7 @@ export async function createApp(options = {}) {
       SELECT
         pg.id, pg.slug, pg.display_name, pg.group_tier, pg.pull_day_of_week,
         pg.live_sweep_tier, pg.weekly_post_cap,
-        COUNT(DISTINCT ap.account_id)::int AS account_count,
+        COUNT(DISTINCT CASE WHEN a.is_active = TRUE THEN a.id END)::int AS account_count,
         COUNT(DISTINCT CASE WHEN ag.is_qualified AND a.is_active THEN ag.account_id END)::int AS graded_count,
         COUNT(DISTINCT CASE WHEN a.roster_status = 'offseason' THEN a.id END)::int AS offseason_count
       FROM position_groups pg
@@ -258,6 +258,9 @@ export async function createApp(options = {}) {
       return res.status(404).json({ error: 'Account not found on roster', handle: clean });
     }
     const account = rows[0];
+    if (account.roster_status === 'offseason' || ['yankees', 'dodgers', 'mets'].includes(account.username_lower)) {
+      return res.status(404).json({ error: 'Account not found on roster', handle: clean });
+    }
     const gradesRes = await db.query(`
       SELECT ag.*, gp.period_type, gp.label AS period_label
       FROM account_grades ag
@@ -774,6 +777,9 @@ export async function createApp(options = {}) {
 
     if (accRes.rows.length === 0) return res.status(404).send('Account not found');
     const account = accRes.rows[0];
+    if (account.roster_status === 'offseason' || ['yankees', 'dodgers', 'mets'].includes(account.username_lower)) {
+      return res.status(404).send('Account not found');
+    }
     const gradeRes = await db.query(
       `SELECT * FROM account_grades WHERE account_id = $1 ORDER BY computed_at DESC, id DESC LIMIT 1`,
       [account.id]

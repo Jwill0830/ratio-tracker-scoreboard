@@ -69,7 +69,7 @@
           "value": "2.2% eng/view"
         }
       ],
-      "top5_subline": "50.9K views \u00b7 87.9 punch",
+      "top5_subline": "50.9K views · 87.9 punch",
       "subgrades_json": {
         "ee": 91.8,
         "rfp": 87.9,
@@ -118,7 +118,7 @@
           "value": "3.3% eng/view"
         }
       ],
-      "top5_subline": "73.8K views \u00b7 38.7 punch",
+      "top5_subline": "73.8K views · 38.7 punch",
       "subgrades_json": {
         "ee": 97.2,
         "rfp": 38.7,
@@ -167,7 +167,7 @@
           "value": "2.8% eng/view"
         }
       ],
-      "top5_subline": "41.7K views \u00b7 62.4 punch",
+      "top5_subline": "41.7K views · 62.4 punch",
       "subgrades_json": {
         "ee": 95.5,
         "rfp": 62.4,
@@ -216,7 +216,7 @@
           "value": "1.2% eng/view"
         }
       ],
-      "top5_subline": "45.5K views \u00b7 94.8 punch",
+      "top5_subline": "45.5K views · 94.8 punch",
       "subgrades_json": {
         "ee": 64.2,
         "rfp": 94.8,
@@ -232,55 +232,6 @@
         "rwl": 0.5,
         "con": 0.5796,
         "oid": 0.028
-      },
-      "advanced_metrics_json": {},
-      "classic_ratios": []
-    },
-    {
-      "rank_position": 5,
-      "x_user_id": "39367703",
-      "username": "Mets",
-      "display_name": "New York Mets",
-      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2117318618186682368/xbGAfJqm_400x400.jpg",
-      "followers_count": 1554685,
-      "qualifying_posts_n": 10,
-      "is_qualified": true,
-      "overall_grade": 68.1,
-      "raw_composite": 69.3,
-      "power_score": 68.1,
-      "tier": "Average",
-      "median_views": 31252,
-      "ratio_wl": "0-0",
-      "feed_card_metrics": [
-        {
-          "label": "Median Views",
-          "value": "31.3K"
-        },
-        {
-          "label": "Reach Punch",
-          "value": "86.4"
-        },
-        {
-          "label": "Efficiency",
-          "value": "1.2% eng/view"
-        }
-      ],
-      "top5_subline": "31.3K views \u00b7 86.4 punch",
-      "subgrades_json": {
-        "ee": 63.4,
-        "rfp": 86.4,
-        "arc": 76.7,
-        "rwl": 65.0,
-        "con": 76.7,
-        "oid": 32.8
-      },
-      "raw_metrics_json": {
-        "ee": 0.011691,
-        "rfp": -0.768011,
-        "arc": 0.464495,
-        "rwl": 0.5,
-        "con": 0.553652,
-        "oid": 0.0
       },
       "advanced_metrics_json": {},
       "classic_ratios": []
@@ -314,7 +265,7 @@
           "value": "1.5% eng/view"
         }
       ],
-      "top5_subline": "301.2K views \u00b7 51.2 punch",
+      "top5_subline": "301.2K views · 51.2 punch",
       "subgrades_json": {
         "ee": 77.8,
         "rfp": 51.2,
@@ -363,7 +314,7 @@
           "value": "1.3% eng/view"
         }
       ],
-      "top5_subline": "357.3K views \u00b7 75.0 punch",
+      "top5_subline": "357.3K views · 75.0 punch",
       "subgrades_json": {
         "ee": 68.3,
         "rfp": 75.0,
@@ -412,7 +363,7 @@
           "value": "1.2% eng/view"
         }
       ],
-      "top5_subline": "47.6K views \u00b7 65.0 punch",
+      "top5_subline": "47.6K views · 65.0 punch",
       "subgrades_json": {
         "ee": 65.0,
         "rfp": 65.0,
@@ -461,7 +412,7 @@
           "value": "1.1% eng/view"
         }
       ],
-      "top5_subline": "27.1K views \u00b7 90.8 punch",
+      "top5_subline": "27.1K views · 90.8 punch",
       "subgrades_json": {
         "ee": 59.8,
         "rfp": 90.8,
@@ -510,7 +461,7 @@
           "value": "1.0% eng/view"
         }
       ],
-      "top5_subline": "42.0K views \u00b7 65.9 punch",
+      "top5_subline": "42.0K views · 65.9 punch",
       "subgrades_json": {
         "ee": 50.8,
         "rfp": 65.9,
@@ -559,7 +510,7 @@
           "value": "0.9% eng/view"
         }
       ],
-      "top5_subline": "44.1K views \u00b7 63.3 punch",
+      "top5_subline": "44.1K views · 63.3 punch",
       "subgrades_json": {
         "ee": 46.6,
         "rfp": 63.3,
@@ -608,7 +559,7 @@
           "value": "1.2% eng/view"
         }
       ],
-      "top5_subline": "63.2K views \u00b7 48.0 punch",
+      "top5_subline": "63.2K views · 48.0 punch",
       "subgrades_json": {
         "ee": 65.2,
         "rfp": 48.0,
@@ -657,7 +608,7 @@
           "value": "1.0% eng/view"
         }
       ],
-      "top5_subline": "30.6K views \u00b7 63.6 punch",
+      "top5_subline": "30.6K views · 63.6 punch",
       "subgrades_json": {
         "ee": 54.5,
         "rfp": 63.6,
@@ -678,30 +629,5 @@
       "classic_ratios": []
     }
   ],
-  "not_enough_posts": [
-    {
-      "rank_position": null,
-      "x_user_id": "40927173",
-      "username": "Yankees",
-      "display_name": "New York Yankees",
-      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1853415774305579008/G6w4o3gX_400x400.jpg",
-      "followers_count": 4051156,
-      "qualifying_posts_n": 1,
-      "is_qualified": false,
-      "overall_grade": null,
-      "tier": "Not Enough Posts"
-    },
-    {
-      "rank_position": null,
-      "x_user_id": "23043294",
-      "username": "Dodgers",
-      "display_name": "Los Angeles Dodgers",
-      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_400x400.jpg",
-      "followers_count": 3160347,
-      "qualifying_posts_n": 1,
-      "is_qualified": false,
-      "overall_grade": null,
-      "tier": "Not Enough Posts"
-    }
-  ]
+  "not_enough_posts": []
 }
