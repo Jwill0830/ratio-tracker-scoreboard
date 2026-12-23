@@ -58,6 +58,12 @@ export async function createDb(options = {}) {
     async migrate() {
       const ddl = fs.readFileSync(MIGRATION_PATH, 'utf8');
       await this.exec(ddl);
+      const dir = path.dirname(MIGRATION_PATH);
+      const files = fs.readdirSync(dir).filter((f) => f.endsWith('.sql')).sort();
+      for (const f of files) {
+        if (f === path.basename(MIGRATION_PATH)) continue;
+        await this.exec(fs.readFileSync(path.join(dir, f), 'utf8'));
+      }
     },
     async close() {
       if (pool) await pool.end();

@@ -1,0 +1,755 @@
+{
+  "model_version": "v1.2-locked",
+  "position_slug": "politicians",
+  "window_type": "weekly",
+  "window_start": "2026-12-15T06:00:00Z",
+  "window_end": "2026-12-22T06:00:00Z",
+  "captured_at": "2026-12-23T07:13:58Z",
+  "position_post_ee_median": 0.029356,
+  "position_normalization": {
+    "ee": {
+      "median": -1.573573,
+      "spread": 0.281465,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": -0.25963,
+      "spread": 0.706752,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.357015,
+      "spread": 0.073016,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.365348,
+      "spread": 0.199635,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.375419,
+      "spread": 0.141785,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.061706,
+      "spread": 0.067434,
+      "transform": "linear"
+    }
+  },
+  "qualified_count": 10,
+  "unqualified_count": 0,
+  "rankings": [
+    {
+      "rank_position": 1,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "975200486",
+      "username": "RepThomasMassie",
+      "display_name": "Thomas Massie",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1899401226158039040/SmC-Bb8i_400x400.jpg",
+      "followers_count": 1837708,
+      "qualifying_posts_n": 40,
+      "is_qualified": true,
+      "overall_grade": 80.9,
+      "raw_composite": 82.5,
+      "power_score": 80.9,
+      "tier": "All-Pro",
+      "median_views": 346328,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "346.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "76.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "6.4% eng/view"
+        }
+      ],
+      "top5_subline": "346.3K views \u00b7 76.7 punch",
+      "subgrades_json": {
+        "ee": 85.5,
+        "rfp": 76.7,
+        "arc": 86.4,
+        "rwl": 76.7,
+        "con": 83.5,
+        "oid": 97.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.063833,
+        "rfp": 0.214853,
+        "arc": 0.462612,
+        "rwl": 0.5,
+        "con": 0.542221,
+        "oid": 0.2875
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 2,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "467823431",
+      "username": "RepJeffries",
+      "display_name": "Hakeem Jeffries",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/843897836383158274/hmHktXQP_400x400.jpg",
+      "followers_count": 1060419,
+      "qualifying_posts_n": 15,
+      "is_qualified": true,
+      "overall_grade": 74.1,
+      "raw_composite": 76.5,
+      "power_score": 74.1,
+      "tier": "Starter",
+      "median_views": 219249,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "219.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "76.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.9% eng/view"
+        }
+      ],
+      "top5_subline": "219.2K views \u00b7 76.8 punch",
+      "subgrades_json": {
+        "ee": 75.4,
+        "rfp": 76.8,
+        "arc": 61.5,
+        "rwl": 76.7,
+        "con": 78.4,
+        "oid": 90.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.038527,
+        "rfp": 0.219282,
+        "arc": 0.344017,
+        "rwl": 0.5,
+        "con": 0.486718,
+        "oid": 0.186667
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 3,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "771152516",
+      "username": "RoKhanna",
+      "display_name": "Ro Khanna",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1370100950086615041/CDHmaPbH_400x400.jpg",
+      "followers_count": 492984,
+      "qualifying_posts_n": 23,
+      "is_qualified": true,
+      "overall_grade": 70.5,
+      "raw_composite": 71.5,
+      "power_score": 70.5,
+      "tier": "Starter",
+      "median_views": 99194,
+      "ratio_wl": "0-2",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "99.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "75.4"
+        },
+        {
+          "label": "Ratio Record",
+          "value": "0-2"
+        }
+      ],
+      "top5_subline": "99.2K views \u00b7 0-2 ratio",
+      "subgrades_json": {
+        "ee": 79.8,
+        "rfp": 75.4,
+        "arc": 77.9,
+        "rwl": 59.9,
+        "con": 72.8,
+        "oid": 67.3
+      },
+      "raw_metrics_json": {
+        "ee": 0.046893,
+        "rfp": 0.157578,
+        "arc": 0.411955,
+        "rwl": 0.313834,
+        "con": 0.435874,
+        "oid": 0.069565
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2135115805436071961",
+          "url": "https://x.com/RoKhanna/status/2135115805436071961",
+          "replies": 4565,
+          "likes": 4011,
+          "impressions": 388144,
+          "multiple": 1.14,
+          "severity": 1.187,
+          "text": "Melania Trump is attacking Thomas Massie because he's fighting to release the Epstein files.   That's not helping surviv"
+        },
+        {
+          "post_id": "2134346245728567608",
+          "url": "https://x.com/RoKhanna/status/2134346245728567608",
+          "replies": 3164,
+          "likes": 2781,
+          "impressions": 204730,
+          "multiple": 1.14,
+          "severity": 1.186,
+          "text": "If you agree that we need to rebuild American manufacturing, pass Medicare for All, pass a $25 living wage, guarantee fr"
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 4,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "216776631",
+      "username": "BernieSanders",
+      "display_name": "Bernie Sanders",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1097820307388334080/9ddg5F6v_400x400.png",
+      "followers_count": 14975881,
+      "qualifying_posts_n": 15,
+      "is_qualified": true,
+      "overall_grade": 70.2,
+      "raw_composite": 71.7,
+      "power_score": 70.2,
+      "tier": "Starter",
+      "median_views": 581917,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "581.9K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "63.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.7% eng/view"
+        }
+      ],
+      "top5_subline": "581.9K views \u00b7 63.0 punch",
+      "subgrades_json": {
+        "ee": 66.1,
+        "rfp": 63.0,
+        "arc": 80.4,
+        "rwl": 76.7,
+        "con": 71.1,
+        "oid": 79.5
+      },
+      "raw_metrics_json": {
+        "ee": 0.02714,
+        "rfp": -0.334222,
+        "arc": 0.424773,
+        "rwl": 0.5,
+        "con": 0.422483,
+        "oid": 0.12
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 5,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1058807868",
+      "username": "GovRonDeSantis",
+      "display_name": "Ron DeSantis",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1620515880856584192/v0rmmdSi_400x400.jpg",
+      "followers_count": 5989668,
+      "qualifying_posts_n": 9,
+      "is_qualified": true,
+      "overall_grade": 67.5,
+      "raw_composite": 68.7,
+      "power_score": 67.5,
+      "tier": "Average",
+      "median_views": 65138,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "65.1K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "44.9"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.3% eng/view"
+        }
+      ],
+      "top5_subline": "65.1K views \u00b7 44.9 punch",
+      "subgrades_json": {
+        "ee": 71.8,
+        "rfp": 44.9,
+        "arc": 84.3,
+        "rwl": 76.7,
+        "con": 87.5,
+        "oid": 46.1
+      },
+      "raw_metrics_json": {
+        "ee": 0.033423,
+        "rfp": -0.946958,
+        "arc": 0.447965,
+        "rwl": 0.5,
+        "con": 0.596195,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 6,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "827279765287559171",
+      "username": "SpeakerJohnson",
+      "display_name": "Speaker Mike Johnson",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1807858058380349440/V8iMdtLm_400x400.jpg",
+      "followers_count": 1258195,
+      "qualifying_posts_n": 9,
+      "is_qualified": true,
+      "overall_grade": 61.3,
+      "raw_composite": 59.7,
+      "power_score": 61.3,
+      "tier": "Average",
+      "median_views": 99942,
+      "ratio_wl": "0-1",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "99.9K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "67.0"
+        },
+        {
+          "label": "Ratio Record",
+          "value": "0-1"
+        }
+      ],
+      "top5_subline": "99.9K views \u00b7 0-1 ratio",
+      "subgrades_json": {
+        "ee": 64.0,
+        "rfp": 67.0,
+        "arc": 52.8,
+        "rwl": 62.2,
+        "con": 53.5,
+        "oid": 46.1
+      },
+      "raw_metrics_json": {
+        "ee": 0.025282,
+        "rfp": -0.185038,
+        "arc": 0.313458,
+        "rwl": 0.336584,
+        "con": 0.295542,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2133896973937730007",
+          "url": "https://x.com/SpeakerJohnson/status/2133896973937730007",
+          "replies": 3099,
+          "likes": 1613,
+          "impressions": 121174,
+          "multiple": 1.92,
+          "severity": 1.942,
+          "text": "Despite our razor-thin margin and unprecedented Democrat obstruction this Congress, Republicans have delivered:  \ud83c\uddfa\ud83c\uddf8 Larg"
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 7,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "17494010",
+      "username": "SenSchumer",
+      "display_name": "Chuck Schumer",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1960891838652448768/LQ1aTBQR_400x400.jpg",
+      "followers_count": 3694775,
+      "qualifying_posts_n": 31,
+      "is_qualified": true,
+      "overall_grade": 56.0,
+      "raw_composite": 54.8,
+      "power_score": 56.0,
+      "tier": "Below Average",
+      "median_views": 81712,
+      "ratio_wl": "0-2",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "81.7K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "53.2"
+        },
+        {
+          "label": "Ratio Record",
+          "value": "0-2"
+        }
+      ],
+      "top5_subline": "81.7K views \u00b7 0-2 ratio",
+      "subgrades_json": {
+        "ee": 49.3,
+        "rfp": 53.2,
+        "arc": 64.6,
+        "rwl": 54.4,
+        "con": 58.4,
+        "oid": 55.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.015781,
+        "rfp": -0.670164,
+        "arc": 0.355337,
+        "rwl": 0.260894,
+        "con": 0.328355,
+        "oid": 0.029032
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2135178584667095268",
+          "url": "https://x.com/SenSchumer/status/2135178584667095268",
+          "replies": 167,
+          "likes": 138,
+          "impressions": 21316,
+          "multiple": 1.21,
+          "severity": 1.275,
+          "text": "From Schoharie, Montgomery, and Fulton to Herkimer and Madison counties, I traveled across Upstate New York today to hea"
+        },
+        {
+          "post_id": "2135034624786997358",
+          "url": "https://x.com/SenSchumer/status/2135034624786997358",
+          "replies": 1985,
+          "likes": 757,
+          "impressions": 800980,
+          "multiple": 2.62,
+          "severity": 2.391,
+          "text": "Nvidia's planned $13 billion acquisition of Hugging Face is Jensen Huang's attempt to entrench Nvidia\u00a0as the singular do"
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 8,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "970207298",
+      "username": "SenWarren",
+      "display_name": "Elizabeth Warren",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2099945341537718272/Ss8Yj842_400x400.jpg",
+      "followers_count": 6747968,
+      "qualifying_posts_n": 26,
+      "is_qualified": true,
+      "overall_grade": 55.2,
+      "raw_composite": 53.7,
+      "power_score": 55.2,
+      "tier": "Below Average",
+      "median_views": 99274,
+      "ratio_wl": "0-4",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "99.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "49.0"
+        },
+        {
+          "label": "Ratio Record",
+          "value": "0-4"
+        }
+      ],
+      "top5_subline": "99.3K views \u00b7 0-4 ratio",
+      "subgrades_json": {
+        "ee": 60.4,
+        "rfp": 49.0,
+        "arc": 65.5,
+        "rwl": 44.7,
+        "con": 53.3,
+        "oid": 60.5
+      },
+      "raw_metrics_json": {
+        "ee": 0.02245,
+        "rfp": -0.807962,
+        "arc": 0.358693,
+        "rwl": 0.169418,
+        "con": 0.29421,
+        "oid": 0.046154
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2135156403606040930",
+          "url": "https://x.com/SenWarren/status/2135156403606040930",
+          "replies": 3342,
+          "likes": 2614,
+          "impressions": 828559,
+          "multiple": 1.28,
+          "severity": 1.354,
+          "text": "What could \"some guardrails\" on AI look like?  Let's start here: - Stop advanced chips going to China - Liability for AI"
+        },
+        {
+          "post_id": "2135068582593847317",
+          "url": "https://x.com/SenWarren/status/2135068582593847317",
+          "replies": 837,
+          "likes": 555,
+          "impressions": 91334,
+          "multiple": 1.51,
+          "severity": 1.593,
+          "text": "Marvel reportedly spent up to $400 MILLION to make Avengers: Doomsday.   That's a lot of money.   But Donald Trump has w"
+        },
+        {
+          "post_id": "2135022576888123876",
+          "url": "https://x.com/SenWarren/status/2135022576888123876",
+          "replies": 4902,
+          "likes": 2479,
+          "impressions": 2214931,
+          "multiple": 1.98,
+          "severity": 1.984,
+          "text": "NVIDIA already dominates the AI chip market. Now it wants to buy\u00a0Hugging\u00a0Face, a\u00a0major\u00a0platform\u00a0for open-source models. "
+        },
+        {
+          "post_id": "2132903625274102094",
+          "url": "https://x.com/SenWarren/status/2132903625274102094",
+          "replies": 5195,
+          "likes": 1417,
+          "impressions": 340960,
+          "multiple": 3.67,
+          "severity": 2.874,
+          "text": "TODAY: I\u2019m introducing a new bill in Congress to tax AI data centers.  It\u2019s time to make AI companies pay their fair sha"
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 9,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "296361085",
+      "username": "LeaderJohnThune",
+      "display_name": "Leader John Thune",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1852055748832092160/jAG_GCHV_400x400.jpg",
+      "followers_count": 369492,
+      "qualifying_posts_n": 7,
+      "is_qualified": true,
+      "overall_grade": 53.2,
+      "raw_composite": 46.5,
+      "power_score": 53.2,
+      "tier": "Below Average",
+      "median_views": 155825,
+      "ratio_wl": "0-7",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "155.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "81.6"
+        },
+        {
+          "label": "Ratio Record",
+          "value": "0-7"
+        }
+      ],
+      "top5_subline": "155.8K views \u00b7 0-7 ratio",
+      "subgrades_json": {
+        "ee": 21.4,
+        "rfp": 81.6,
+        "arc": 30.5,
+        "rwl": 33.3,
+        "con": 49.0,
+        "oid": 71.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.005675,
+        "rfp": 0.460173,
+        "arc": 0.232989,
+        "rwl": 0.056204,
+        "con": 0.265363,
+        "oid": 0.085714
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2134750589175124144",
+          "url": "https://x.com/LeaderJohnThune/status/2134750589175124144",
+          "replies": 5614,
+          "likes": 425,
+          "impressions": 210483,
+          "multiple": 13.21,
+          "severity": 4.723,
+          "text": "Senate Republicans closed out the lame duck session by running through the tape. In the last few weeks alone, we passed "
+        },
+        {
+          "post_id": "2134725468406292674",
+          "url": "https://x.com/LeaderJohnThune/status/2134725468406292674",
+          "replies": 1288,
+          "likes": 216,
+          "impressions": 46218,
+          "multiple": 5.96,
+          "severity": 3.576,
+          "text": "Early this morning, the Senate confirmed more than 100 of President Trump\u2019s nominees to serve in a variety of posts, inc"
+        },
+        {
+          "post_id": "2134699386097778855",
+          "url": "https://x.com/LeaderJohnThune/status/2134699386097778855",
+          "replies": 2605,
+          "likes": 414,
+          "impressions": 233009,
+          "multiple": 6.29,
+          "severity": 3.654,
+          "text": "ZERO: The number of lifetime Article III judges who are remaining on the calendar. I\u2019m incredibly proud that over the la"
+        },
+        {
+          "post_id": "2134380169695826254",
+          "url": "https://x.com/LeaderJohnThune/status/2134380169695826254",
+          "replies": 3206,
+          "likes": 306,
+          "impressions": 98359,
+          "multiple": 10.48,
+          "severity": 4.389,
+          "text": "We still have a lot to get done before the end of the year. We can do it now or after Christmas, but no matter what, we'"
+        },
+        {
+          "post_id": "2133997507927818282",
+          "url": "https://x.com/LeaderJohnThune/status/2133997507927818282",
+          "replies": 3387,
+          "likes": 200,
+          "impressions": 137014,
+          "multiple": 16.93,
+          "severity": 5.082,
+          "text": "In my first speech as majority leader, I made it clear that the farm bill would be a priority for the Senate.  Our effor"
+        },
+        {
+          "post_id": "2133960203959677256",
+          "url": "https://x.com/LeaderJohnThune/status/2133960203959677256",
+          "replies": 3346,
+          "likes": 181,
+          "impressions": 155825,
+          "multiple": 18.49,
+          "severity": 5.208,
+          "text": "After years of hard work and gathering input from producers across our state, I\u2019m proud that we have finally delivered a"
+        },
+        {
+          "post_id": "2132928868952519043",
+          "url": "https://x.com/LeaderJohnThune/status/2132928868952519043",
+          "replies": 9208,
+          "likes": 595,
+          "impressions": 696985,
+          "multiple": 15.48,
+          "severity": 4.952,
+          "text": "There is a lot of important work to get done and not a lot of time remaining to do it.  We\u2019ll pass the farm bill, confir"
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 10,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "23022687",
+      "username": "tedcruz",
+      "display_name": "Ted Cruz",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1798342969218510849/JaIsGsam_400x400.jpg",
+      "followers_count": 7040689,
+      "qualifying_posts_n": 13,
+      "is_qualified": true,
+      "overall_grade": 53.1,
+      "raw_composite": 49.5,
+      "power_score": 53.1,
+      "tier": "Below Average",
+      "median_views": 69203,
+      "ratio_wl": "0-1",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "69.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "43.9"
+        },
+        {
+          "label": "Ratio Record",
+          "value": "0-1"
+        }
+      ],
+      "top5_subline": "69.2K views \u00b7 0-1 ratio",
+      "subgrades_json": {
+        "ee": 25.7,
+        "rfp": 43.9,
+        "arc": 54.4,
+        "rwl": 67.8,
+        "con": 45.9,
+        "oid": 62.7
+      },
+      "raw_metrics_json": {
+        "ee": 0.006896,
+        "rfp": -0.980348,
+        "arc": 0.318715,
+        "rwl": 0.394112,
+        "con": 0.244501,
+        "oid": 0.053846
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2135077386739990968",
+          "url": "https://x.com/tedcruz/status/2135077386739990968",
+          "replies": 436,
+          "likes": 414,
+          "impressions": 77121,
+          "multiple": 1.05,
+          "severity": 1.075,
+          "text": "Major developments in the Senate over the weekend:   We confirmed over 100 executive branch nominees and we cleared the "
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    }
+  ],
+  "unqualified": [],
+  "position_group": "politicians",
+  "window_label": "Weekly",
+  "period_label": "Weekly \u00b7 2026-12-15 to 2026-12-22"
+}

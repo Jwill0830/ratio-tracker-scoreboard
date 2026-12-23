@@ -1,0 +1,579 @@
+{
+  "model_version": "v1.2-locked",
+  "position_slug": "breaking-news",
+  "window_type": "weekly",
+  "window_start": "2026-12-15T06:00:00Z",
+  "window_end": "2026-12-22T06:00:00Z",
+  "captured_at": "2026-12-23T07:13:58Z",
+  "position_post_ee_median": 0.022897,
+  "position_normalization": {
+    "ee": {
+      "median": -1.503889,
+      "spread": 0.242005,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": -0.266213,
+      "spread": 0.364189,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.460095,
+      "spread": 0.012557,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.5,
+      "spread": 1.0,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.482845,
+      "spread": 0.102587,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.091,
+      "spread": 0.061715,
+      "transform": "linear"
+    }
+  },
+  "qualified_count": 10,
+  "unqualified_count": 0,
+  "rankings": [
+    {
+      "rank_position": 1,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "780460754910732288",
+      "username": "DiscussingFilm",
+      "display_name": "DiscussingFilm",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1706429397467549696/hmvwfChQ_400x400.jpg",
+      "followers_count": 3312219,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 78.2,
+      "raw_composite": 79.3,
+      "power_score": 78.2,
+      "tier": "Starter",
+      "median_views": 750627,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "750.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "88.3"
+        },
+        {
+          "label": "Efficiency",
+          "value": "4.2% eng/view"
+        }
+      ],
+      "top5_subline": "750.6K views \u00b7 88.3 punch",
+      "subgrades_json": {
+        "ee": 74.6,
+        "rfp": 88.3,
+        "arc": 80.7,
+        "rwl": 65.0,
+        "con": 74.0,
+        "oid": 96.5
+      },
+      "raw_metrics_json": {
+        "ee": 0.041762,
+        "rfp": 0.333323,
+        "arc": 0.472109,
+        "rwl": 0.5,
+        "con": 0.533925,
+        "oid": 0.286
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 2,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1115495508519182336",
+      "username": "CultureCrave",
+      "display_name": "Culture Crave \ud83c\udf7f",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1852843670455918593/s4KQ-54f_400x400.jpg",
+      "followers_count": 1130838,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 73.2,
+      "raw_composite": 73.9,
+      "power_score": 73.2,
+      "tier": "Starter",
+      "median_views": 218539,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "218.5K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "84.5"
+        },
+        {
+          "label": "Efficiency",
+          "value": "4.9% eng/view"
+        }
+      ],
+      "top5_subline": "218.5K views \u00b7 84.5 punch",
+      "subgrades_json": {
+        "ee": 78.8,
+        "rfp": 84.5,
+        "arc": 52.3,
+        "rwl": 65.0,
+        "con": 71.2,
+        "oid": 77.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.048788,
+        "rfp": 0.19414,
+        "arc": 0.452263,
+        "rwl": 0.5,
+        "con": 0.517434,
+        "oid": 0.136
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 3,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1138458175663988738",
+      "username": "PopBase",
+      "display_name": "Pop Base",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1268086791443230737/BRGz4AiW_400x400.jpg",
+      "followers_count": 7473711,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 71.3,
+      "raw_composite": 71.8,
+      "power_score": 71.3,
+      "tier": "Starter",
+      "median_views": 278655,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "278.7K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "57.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.9% eng/view"
+        }
+      ],
+      "top5_subline": "278.7K views \u00b7 57.8 punch",
+      "subgrades_json": {
+        "ee": 72.8,
+        "rfp": 57.8,
+        "arc": 77.5,
+        "rwl": 65.0,
+        "con": 79.1,
+        "oid": 94.9
+      },
+      "raw_metrics_json": {
+        "ee": 0.039267,
+        "rfp": -0.397439,
+        "arc": 0.469202,
+        "rwl": 0.5,
+        "con": 0.568563,
+        "oid": 0.258
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 4,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "76766018",
+      "username": "Dexerto",
+      "display_name": "Dexerto",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1714301666445402112/5U5myYFv_400x400.jpg",
+      "followers_count": 1458366,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 68.8,
+      "raw_composite": 69.1,
+      "power_score": 68.8,
+      "tier": "Average",
+      "median_views": 272886,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "272.9K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "84.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.1% eng/view"
+        }
+      ],
+      "top5_subline": "272.9K views \u00b7 84.6 punch",
+      "subgrades_json": {
+        "ee": 65.3,
+        "rfp": 84.6,
+        "arc": 56.5,
+        "rwl": 65.0,
+        "con": 66.5,
+        "oid": 62.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.031079,
+        "rfp": 0.196696,
+        "arc": 0.454816,
+        "rwl": 0.5,
+        "con": 0.490453,
+        "oid": 0.082
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 5,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "4429003533",
+      "username": "PopCrave",
+      "display_name": "Pop Crave",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1394266006395228162/qIjjvzl7_400x400.jpg",
+      "followers_count": 7869737,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 61.6,
+      "raw_composite": 61.4,
+      "power_score": 61.6,
+      "tier": "Average",
+      "median_views": 234998,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "235.0K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "52.4"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.3% eng/view"
+        }
+      ],
+      "top5_subline": "235.0K views \u00b7 52.4 punch",
+      "subgrades_json": {
+        "ee": 67.1,
+        "rfp": 52.4,
+        "arc": 55.9,
+        "rwl": 65.0,
+        "con": 74.2,
+        "oid": 46.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.032838,
+        "rfp": -0.490501,
+        "arc": 0.454443,
+        "rwl": 0.5,
+        "con": 0.535516,
+        "oid": 0.036
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 6,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "452540168",
+      "username": "DailyLoud",
+      "display_name": "Daily Loud",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1907818020245794816/Xhm36eAp_400x400.jpg",
+      "followers_count": 6850709,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 56.3,
+      "raw_composite": 55.6,
+      "power_score": 56.3,
+      "tier": "Below Average",
+      "median_views": 213962,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "214.0K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "53.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.6% eng/view"
+        }
+      ],
+      "top5_subline": "214.0K views \u00b7 53.0 punch",
+      "subgrades_json": {
+        "ee": 40.1,
+        "rfp": 53.0,
+        "arc": 91.6,
+        "rwl": 65.0,
+        "con": 44.3,
+        "oid": 65.3
+      },
+      "raw_metrics_json": {
+        "ee": 0.015535,
+        "rfp": -0.480039,
+        "arc": 0.486286,
+        "rwl": 0.5,
+        "con": 0.380524,
+        "oid": 0.092
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 7,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "15392486",
+      "username": "disclosetv",
+      "display_name": "Disclose.tv",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/898153945721339904/OFVCkPfR_400x400.jpg",
+      "followers_count": 2404838,
+      "qualifying_posts_n": 39,
+      "is_qualified": true,
+      "overall_grade": 55.7,
+      "raw_composite": 54.7,
+      "power_score": 55.7,
+      "tier": "Below Average",
+      "median_views": 139254,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "139.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "64.3"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.6% eng/view"
+        }
+      ],
+      "top5_subline": "139.3K views \u00b7 64.3 punch",
+      "subgrades_json": {
+        "ee": 41.0,
+        "rfp": 64.3,
+        "arc": 79.8,
+        "rwl": 65.0,
+        "con": 27.4,
+        "oid": 72.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.015954,
+        "rfp": -0.280115,
+        "arc": 0.471209,
+        "rwl": 0.5,
+        "con": 0.290573,
+        "oid": 0.115385
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 8,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "744260935527735296",
+      "username": "chartdata",
+      "display_name": "chart data",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1946594761130786816/_7KMjnaA_400x400.jpg",
+      "followers_count": 6059013,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 55.6,
+      "raw_composite": 54.8,
+      "power_score": 55.6,
+      "tier": "Below Average",
+      "median_views": 83587,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "83.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "32.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.1% eng/view"
+        }
+      ],
+      "top5_subline": "83.6K views \u00b7 32.6 punch",
+      "subgrades_json": {
+        "ee": 64.8,
+        "rfp": 32.6,
+        "arc": 57.8,
+        "rwl": 65.0,
+        "con": 63.6,
+        "oid": 54.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.030605,
+        "rfp": -0.8429,
+        "arc": 0.45555,
+        "rwl": 0.5,
+        "con": 0.475238,
+        "oid": 0.06
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 9,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1387497871751196672",
+      "username": "WatcherGuru",
+      "display_name": "Watcher Guru",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1641221212578754562/DfiC0KW2_400x400.png",
+      "followers_count": 4952308,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 51.7,
+      "raw_composite": 50.6,
+      "power_score": 51.7,
+      "tier": "Below Average",
+      "median_views": 491325,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "491.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "77.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.4% eng/view"
+        }
+      ],
+      "top5_subline": "491.3K views \u00b7 77.6 punch",
+      "subgrades_json": {
+        "ee": 35.6,
+        "rfp": 77.6,
+        "arc": 33.6,
+        "rwl": 65.0,
+        "con": 22.5,
+        "oid": 64.7
+      },
+      "raw_metrics_json": {
+        "ee": 0.01363,
+        "rfp": 0.000783,
+        "arc": 0.440853,
+        "rwl": 0.5,
+        "con": 0.25855,
+        "oid": 0.09
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 10,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1626294277",
+      "username": "spectatorindex",
+      "display_name": "The Spectator Index",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1145865652533547008/XBahoZmX_400x400.png",
+      "followers_count": 3602522,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 49.3,
+      "raw_composite": 48.1,
+      "power_score": 49.3,
+      "tier": "Poor",
+      "median_views": 209317,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "209.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "65.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.1% eng/view"
+        }
+      ],
+      "top5_subline": "209.3K views \u00b7 65.8 punch",
+      "subgrades_json": {
+        "ee": 29.2,
+        "rfp": 65.8,
+        "arc": 71.7,
+        "rwl": 65.0,
+        "con": 21.0,
+        "oid": 46.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.011174,
+        "rfp": -0.25231,
+        "arc": 0.464641,
+        "rwl": 0.5,
+        "con": 0.248043,
+        "oid": 0.036
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    }
+  ],
+  "unqualified": [],
+  "position_group": "breaking-news",
+  "window_label": "Weekly",
+  "period_label": "Weekly \u00b7 2026-12-15 to 2026-12-22"
+}

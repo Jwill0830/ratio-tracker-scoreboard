@@ -13,14 +13,37 @@ function fmtNum(n) {
   return String(num);
 }
 
-function GradeBadge({ grade, isQualified, tierBadge }) {
+const STATUS_TEXT = {
+  offseason: 'Offseason',
+  pending: 'Pending First Pull',
+  not_enough_posts: 'Not Enough Posts',
+  not_on_slate: 'Not on Current Slate',
+};
+
+function statusOf(e) {
+  if (e?.status) return e.status;
+  if (e?.roster_status === 'offseason' || e?.advanced_metrics_json?.status === 'offseason') return 'offseason';
+  if (e?.is_qualified && e?.overall_grade !== null && e?.overall_grade !== undefined) return 'graded';
+  if (e?.roster_status === 'reserve') return 'not_on_slate';
+  if (!e || e.qualifying_posts_n === null || e.qualifying_posts_n === undefined) return 'pending';
+  return 'not_enough_posts';
+}
+
+function fmtViews(v) {
+  if (v === null || v === undefined) return '—';
+  return fmtNum(v);
+}
+
+function GradeBadge({ grade, isQualified, tierBadge, status }) {
   const fill = tierBadge?.fill || '#334155';
   const text = tierBadge?.text || '#F8FAFC';
-  const label = isQualified && grade !== null && grade !== undefined ? Number(grade).toFixed(1) : '—';
+  const graded = isQualified && grade !== null && grade !== undefined && (!status || status === 'graded');
+  const label = graded ? Number(grade).toFixed(1) : '—';
+  const tierLabel = graded ? (tierBadge?.label || 'UNGRADED') : (tierBadge?.label || (STATUS_TEXT[status] || 'Pending First Pull').toUpperCase());
   return (
     <span className="grade-pill tabular" style={{ background: fill, color: text }}>
       {label}
-      <span style={{ fontSize: 13, fontWeight: 700, opacity: 0.9 }}>{tierBadge?.label || 'UNGRADED'}</span>
+      <span style={{ fontSize: tierLabel.length > 12 ? 10 : 13, fontWeight: 700, opacity: 0.9 }}>{tierLabel}</span>
     </span>
   );
 }
@@ -68,12 +91,18 @@ function LeaderboardRows({ entries, onNav, isGlobal = false }) {
               <span className="tier-tag" style={{ background: '#171D2B', color: '#94A3B8' }}>{e.position_display_name}</span>
             </div>
             <div className="row-sub tabular">
-              {e.is_qualified
-                ? (e.top5_subline || `${fmtNum(e.median_views)} median views · ${fmtNum(e.followers_count)} followers`)
-                : `${e.qualifying_posts_n != null ? `${e.qualifying_posts_n} posts · ` : ''}${fmtNum(e.followers_count)} followers · ${e.overall_grade === null ? 'Not Enough Posts' : 'Pending weekly pull'}`}
+              {statusOf(e) === 'graded'
+                ? (e.top5_subline || `${fmtViews(e.median_views)} median views · ${fmtNum(e.followers_count)} followers`)
+                : statusOf(e) === 'offseason'
+                  ? `${fmtNum(e.followers_count)} followers · League currently in offseason`
+                  : statusOf(e) === 'pending'
+                    ? `${fmtNum(e.followers_count)} followers · Pending first pull`
+                    : statusOf(e) === 'not_on_slate'
+                      ? `${fmtNum(e.followers_count)} followers · Not on current graded slate`
+                      : `${e.qualifying_posts_n} mature posts · ${fmtNum(e.followers_count)} followers · Not Enough Posts`}
             </div>
           </div>
-          <GradeBadge grade={e.overall_grade} isQualified={e.is_qualified} tierBadge={e.tier_badge} />
+          <GradeBadge grade={e.overall_grade} isQualified={e.is_qualified} tierBadge={e.tier_badge} status={statusOf(e)} />
         </a>
       ))}
     </div>
@@ -89,6 +118,7 @@ export default function App() {
   const [profile, setProfile] = useState(null);
   const [liteResult, setLiteResult] = useState(null);
   const [highlights, setHighlights] = useState([]);
+  const [overview, setOverview] = useState([]);
   const [loading, setLoading] = useState(false);
 
   const onNav = (to) => navigate(to, setPath);
@@ -101,6 +131,7 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/v1/positions').then((r) => r.json()).then((d) => setPositions(d.positions || []));
+    fetch('/api/v1/positions/overview?limit=5').then((r) => r.json()).then((d) => setOverview(d.positions || [])).catch(() => setOverview([]));
   }, []);
 
   const posMatch = path.match(/^\/positions\/([a-z0-9-]+)$/);
@@ -191,6 +222,34 @@ export default function App() {
               ))}
             </div>
 
+            {path === '/' && overview.length > 0 && (
+              <>
+                <div className="section-title">
+                  <h2>TOP 5 BY POSITION</h2>
+                  <span className="muted">Top 5 of each category's graded Top 10 · 65 = position avg</span>
+                </div>
+                <div className="top5-grid">
+                  {overview.map((p) => (
+                    <div className="card top5-card" key={p.slug}>
+                      <div className="top5-head">
+                        <a href={`/positions/${p.slug}`} onClick={(e) => { e.preventDefault(); onNav(`/positions/${p.slug}`); }}>{p.display_name}</a>
+                        <span className="muted" style={{ fontSize: 11 }}>{p.window_type === 'rolling_30d' ? 'Rolling 30 days' : 'This week'}</span>
+                      </div>
+                      {p.top.length === 0 && <div className="muted">Pending first pull</div>}
+                      {p.top.map((t, i) => (
+                        <a key={t.x_user_id} className="top5-row" href={`/u/${t.username}`} onClick={(e) => { e.preventDefault(); onNav(`/u/${t.username}`); }}>
+                          <span className="rank-num tabular">#{t.rank_position || i + 1}</span>
+                          <img className="avatar avatar-sm" src={t.profile_image_url_400 || '/xf-logo.svg'} alt={t.username} loading="lazy" />
+                          <span className="top5-name">{t.display_name}<span className="muted"> @{t.username}</span></span>
+                          <span className="top5-grade tabular" style={{ background: t.tier_badge?.fill || '#334155', color: t.tier_badge?.text || '#F8FAFC' }}>{Number(t.overall_grade).toFixed(1)}</span>
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
             <div className="section-title">
               <h2>POWER RANKINGS</h2>
               <input className="input" style={{ maxWidth: 260, padding: '8px 12px', fontSize: 13 }} placeholder="Filter by name or @handle..." value={searchInput} onChange={(e) => setSearchInput(e.target.value)} />
@@ -246,9 +305,26 @@ export default function App() {
                     <div className="hero-grade-num tabular" style={{ color: profile.latest_grade?.tier_badge?.fill || '#94A3B8' }}>
                       {profile.latest_grade?.is_qualified ? Number(profile.latest_grade.overall_grade).toFixed(1) : '—'}
                     </div>
-                    <div className="muted" style={{ fontWeight: 700 }}>{profile.latest_grade?.tier_badge?.label || 'PENDING'}</div>
+                    <div className="muted" style={{ fontWeight: 700 }}>{profile.latest_grade?.is_qualified ? profile.latest_grade?.tier_badge?.label : (profile.status_badge?.label || profile.latest_grade?.tier_badge?.label || 'PENDING FIRST PULL')}</div>
+                    {!profile.latest_grade?.is_qualified && (profile.status_badge?.subtitle || profile.latest_grade?.tier_badge?.subtitle) && (
+                      <div className="muted" style={{ fontSize: 11 }}>{profile.status_badge?.subtitle || profile.latest_grade?.tier_badge?.subtitle}</div>
+                    )}
+                    {profile.latest_grade?.is_qualified && profile.latest_grade?.window_type === 'rolling_30d' && (
+                      <div className="muted" style={{ fontSize: 11 }}>Rolling 30-day grade</div>
+                    )}
                   </div>
                 </div>
+
+                {!profile.latest_grade && (
+                  <div className="metrics-grid">
+                    {['Median Views', 'Reach Punch', 'Efficiency'].map((l) => (
+                      <div className="metric-tile" key={l}>
+                        <div className="metric-label">{l}</div>
+                        <div className="metric-val tabular">—</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
 
                 {profile.latest_grade && (
                   <>
@@ -280,7 +356,7 @@ export default function App() {
                         className="btn"
                         target="_blank"
                         rel="noreferrer"
-                        href={`https://x.com/intent/tweet?text=${encodeURIComponent(`@${profile.account.username} scored ${profile.latest_grade.is_qualified ? Number(profile.latest_grade.overall_grade).toFixed(1) : 'Not Enough Posts'} on @XFocusHQ:`)}&url=${encodeURIComponent(window.location.href)}`}
+                        href={`https://x.com/intent/tweet?text=${encodeURIComponent(`@${profile.account.username} scored ${profile.latest_grade.is_qualified ? Number(profile.latest_grade.overall_grade).toFixed(1) : (profile.status_badge?.display || 'Not Enough Posts')} on @XFocusHQ:`)}&url=${encodeURIComponent(window.location.href)}`}
                       >
                         Share on X
                       </a>

@@ -2,7 +2,7 @@ import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from './index.js';
 import { seedRoster } from './seed-roster.js';
-import { seedDryRuns } from './seed-dryruns.js';
+import { seedDryRuns, applyLiveSlate } from './seed-dryruns.js';
 
 let server;
 let baseUrl;
@@ -14,6 +14,7 @@ before(async () => {
   const built = await createApp({ pgliteDataDir: 'memory://' });
   db = built.db;
   await seedRoster(db);
+  await applyLiveSlate(db);
   await seedDryRuns(db);
 
   await new Promise((resolve) => {
@@ -31,30 +32,54 @@ after(async () => {
 });
 
 describe('XFocus Phase 2 Platform End-to-End', () => {
-  it('verifies all 15 Postgres tables and 195-account + 30-grade seed', async () => {
+  it('separates OFFSEASON, PENDING/NOT ON SLATE and NOT ENOUGH POSTS, and never shows fake 0 median views', async () => {
+    const y = await (await fetch(`${baseUrl}/api/v1/accounts/Yankees`)).json();
+    assert.equal(y.status, 'offseason');
+    assert.equal(y.latest_grade.tier_badge.label, 'OFFSEASON');
+    assert.equal(y.latest_grade.feed_card_metrics[0].value, '—');
+
+    const pc = await (await fetch(`${baseUrl}/api/v1/accounts/patrickc`)).json();
+    assert.equal(pc.status, 'not_enough_posts');
+    assert.equal(pc.latest_grade.tier_badge.label, 'NOT ENOUGH POSTS');
+    assert.equal(pc.latest_grade.feed_card_metrics[0].value, '98.2K');
+
+    const aoc = await (await fetch(`${baseUrl}/api/v1/accounts/AOC`)).json();
+    assert.equal(aoc.status, 'not_on_slate');
+
+    const ov = await (await fetch(`${baseUrl}/api/v1/positions/overview?limit=5`)).json();
+    assert.equal(ov.positions.length, 13);
+    for (const p of ov.positions) assert.equal(p.top.length, 5, `${p.slug} top5`);
+  });
+
+  it('verifies all 15 Postgres tables and live slate seed (130 active + 3 offseason)', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.status, 'ok');
     assert.equal(body.counts.positions, 13);
-    assert.equal(body.counts.accounts, 195);
-    assert.equal(body.counts.qualified_grades, 23); // 13 sports-teams + 10 tech-founders
+    assert.equal(body.counts.accounts, 133); // 130 active slate + 3 MLB offseason profiles
+    assert.equal(body.counts.qualified_grades, 121);
+    assert.equal(body.counts.categories_populated, 13);
+    for (const [slug, n] of Object.entries(body.counts.qualified_by_category)) {
+      assert.ok(n >= 5, `${slug} has only ${n} qualified`);
+    }
   });
 
-  it('returns 13 dynamic positions and Sports Teams + Tech Founders leaderboards', async () => {
+  it('returns 13 dynamic positions and live Sports Teams + Tech Founders leaderboards', async () => {
     const posRes = await fetch(`${baseUrl}/api/v1/positions`);
     const posBody = await posRes.json();
     assert.equal(posBody.positions.length, 13);
 
     const stRes = await fetch(`${baseUrl}/api/v1/leaderboards?position=sports-teams`);
     const stBody = await stRes.json();
-    assert.equal(stBody.entries[0].username, 'Chiefs');
-    assert.equal(Number(stBody.entries[0].overall_grade), 80.2);
+    assert.equal(stBody.entries[0].username, '49ers');
+    assert.equal(Number(stBody.entries[0].overall_grade), 76.5);
+    assert.ok(!stBody.entries.some((e) => ['Yankees', 'Dodgers', 'Mets'].includes(e.username)), 'offseason MLB hidden from board');
 
     const tfRes = await fetch(`${baseUrl}/api/v1/leaderboards?position=tech-founders`);
     const tfBody = await tfRes.json();
     assert.equal(tfBody.entries[0].username, 'tobi');
-    assert.equal(Number(tfBody.entries[0].overall_grade), 74.3);
+    assert.equal(Number(tfBody.entries[0].overall_grade), 74.8);
   });
 
   it('returns full account profile with Audience Approval label and 0-0 Efficiency fallback', async () => {
