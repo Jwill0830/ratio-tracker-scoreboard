@@ -237,5 +237,10 @@ describe('XFocus Phase 2 Platform End-to-End', () => {
     const redir = await fetch(`${baseUrl}/account/Chiefs`, { redirect: 'manual' });
     assert.equal(redir.status, 301);
     assert.equal(redir.headers.get('location'), '/u/Chiefs');
+
+    const methodRes = await fetch(`${baseUrl}/methodology`);
+    assert.equal(methodRes.status, 200);
+    const methodHtml = await methodRes.text();
+    assert.ok(methodHtml.includes('id="root"'));
   });
 });
