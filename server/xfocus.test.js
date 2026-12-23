@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createApp } from './index.js';
 import { seedRoster } from './seed-roster.js';
 import { seedDryRuns, applyLiveSlate } from './seed-dryruns.js';
+import { renderAccountCardSvg, sanitizeDisplayName } from './og.js';
 
 let server;
 let baseUrl;
@@ -92,13 +93,43 @@ describe('XFocus Phase 2 Platform End-to-End', () => {
     assert.equal(Number(tfBody.entries[0].overall_grade), 74.8);
   });
 
-  it('returns full account profile with Audience Approval label and 0-0 Efficiency fallback', async () => {
+  it('returns full account profile with Audience Approval label and 0-0 Engagement Rate fallback', async () => {
     const res = await fetch(`${baseUrl}/api/v1/accounts/Chiefs`);
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.account.username, 'Chiefs');
     assert.equal(body.web_labels.arc, 'Audience Approval');
-    assert.equal(body.latest_grade.feed_card_metrics[2].label, 'Efficiency');
+    assert.equal(body.web_labels.ee, 'Engagement Rate');
+    assert.equal(body.latest_grade.feed_card_metrics[2].label, 'Engagement Rate');
+    assert.equal(body.latest_grade.feed_card_metrics[2].value, '2.2%');
+    assert.ok(!String(body.latest_grade.feed_card_metrics[2].value).includes('eng/view'));
+  });
+
+  it('strips BMP and astral emoji from OG display names and keeps long names clear of the grade box', () => {
+    assert.equal(sanitizeDisplayName('Speed⭐️'), 'Speed');
+    assert.equal(sanitizeDisplayName('Sir Doge of the Coin ⚔️'), 'Sir Doge of the Coin');
+    assert.equal(sanitizeDisplayName('Marc Andreessen 🇺🇸'), 'Marc Andreessen');
+    assert.equal(sanitizeDisplayName('Spark ✨ ⚡ ☀️'), 'Spark');
+
+    const dogeSvg = renderAccountCardSvg(
+      { username: 'dogeofficialceo', display_name: 'Sir Doge of the Coin ⚔️', followers_count: 1698366, position_display_name: 'Reply Guys', position_slug: 'reply-guys' },
+      { is_qualified: true, overall_grade: 46.5, qualifying_posts_n: 50, rank_position: 9, ratio_wl: '0-0', median_views: 9551, subgrades_json: { rfp: 22.6 }, raw_metrics_json: { oid: 0.026 } },
+    );
+    assert.match(dogeSvg, /Sir Doge of the Coin/);
+    assert.doesNotMatch(dogeSvg, /⚔|⭐|🇺🇸/);
+    const nameMatch = dogeSvg.match(/<text x="56" y="205"[^>]*font-size="(\d+)"[^>]*>([^<]*)<\/text>/);
+    assert.ok(nameMatch, 'display name text node');
+    const nameSize = Number(nameMatch[1]);
+    const nameText = nameMatch[2];
+    assert.ok(56 + nameText.length * nameSize * 0.62 <= 834 - 28, `display name overflows grade box: ${nameText} @ ${nameSize}px`);
+
+    const pmarcaSvg = renderAccountCardSvg(
+      { username: 'pmarca', display_name: 'Marc Andreessen 🇺🇸', followers_count: 6649491, roster_status: 'reserve', position_display_name: 'Tech Founders' },
+      null,
+    );
+    assert.match(pmarcaSvg, /NOT ON CURRENT SLATE/);
+    assert.match(pmarcaSvg, /Not in this week(?:'|&#39;)s graded Top 10/);
+    assert.doesNotMatch(pmarcaSvg, /🇺🇸/);
   });
 
   it('renders valid 1200x675 PNG OG cards for /u/:handle, /grade/:handle, and /positions/:slug', async () => {
@@ -106,6 +137,9 @@ describe('XFocus Phase 2 Platform End-to-End', () => {
       '/api/v1/og/u/Chiefs.png',
       '/api/v1/og/grade/Chiefs.png',
       '/api/v1/og/positions/sports-teams.png',
+      '/api/v1/og/u/dogeofficialceo.png',
+      '/api/v1/og/u/ishowspeedsui.png',
+      '/api/v1/og/u/pmarca.png',
     ]) {
       const res = await fetch(`${baseUrl}${ep}`);
       assert.equal(res.status, 200, `Expected 200 for ${ep}`);

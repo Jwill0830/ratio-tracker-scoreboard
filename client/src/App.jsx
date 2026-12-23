@@ -318,7 +318,7 @@ export default function App() {
 
                 {!profile.latest_grade && (
                   <div className="metrics-grid">
-                    {['Median Views', 'Reach Punch', 'Efficiency'].map((l) => (
+                    {['Median Views', 'Reach Punch', 'Engagement Rate'].map((l) => (
                       <div className="metric-tile" key={l}>
                         <div className="metric-label">{l}</div>
                         <div className="metric-val tabular">—</div>

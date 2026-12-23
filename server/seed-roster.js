@@ -8,7 +8,7 @@ const BUNDLED_ROSTER_PATH = path.join(__dirname, '..', 'data', 'starter-roster-v
 const DEFAULT_ROSTER_PATH = process.env.XFOCUS_ROSTER_PATH || (fs.existsSync(BUNDLED_ROSTER_PATH) ? BUNDLED_ROSTER_PATH : '/workspace/xfocus/data/starter-roster-v1.json');
 
 const METRIC_DEFINITIONS = [
-  ['ee', 'Engagement Efficiency', 'Efficiency', 'Weighted engagements divided by impressions, log-transformed and position-normalized.', 'v1.2-locked', 0.25, 0.20],
+  ['ee', 'Engagement Efficiency', 'Engagement Rate', 'Weighted engagements divided by views, log-transformed and position-normalized.', 'v1.2-locked', 0.25, 0.20],
   ['rfp', 'Reach-to-Follower Punch', 'Reach Punch', 'Log-ratio of median views to follower count, measuring outperformance vs. account size.', 'v1.2-locked', 0.20, 0.15],
   ['arc', 'Audience Resonance & Consensus', 'Audience Approval', 'Positive engagement share vs. reply pushback across mature posts.', 'v1.2-locked', 0.20, 0.15],
   ['rwl', 'Ratio Win/Loss Record', 'Ratio Record', 'Classic ratio defenses and reply-ratio victories minus ratio losses.', 'v1.2-locked', 0.15, 0.10],
