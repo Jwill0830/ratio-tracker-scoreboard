@@ -32,11 +32,14 @@ after(async () => {
 });
 
 describe('XFocus Phase 2 Platform End-to-End', () => {
-  it('separates OFFSEASON, PENDING/NOT ON SLATE and NOT ENOUGH POSTS, and never shows fake 0 median views', async () => {
-    const y = await (await fetch(`${baseUrl}/api/v1/accounts/Yankees`)).json();
-    assert.equal(y.status, 'offseason');
-    assert.equal(y.latest_grade.tier_badge.label, 'OFFSEASON');
-    assert.equal(y.latest_grade.feed_card_metrics[0].value, '—');
+  it('excludes offseason sports teams and never shows fake 0 median views', async () => {
+    for (const handle of ['Yankees', 'Dodgers', 'Mets']) {
+      const res = await fetch(`${baseUrl}/api/v1/accounts/${handle}`);
+      assert.equal(res.status, 404, `${handle} should be removed from tracking`);
+    }
+
+    const search = await (await fetch(`${baseUrl}/api/v1/leaderboards?search=yankees&include_unqualified=true`)).json();
+    assert.equal(search.entries.length, 0);
 
     const pc = await (await fetch(`${baseUrl}/api/v1/accounts/patrickc`)).json();
     assert.equal(pc.status, 'not_enough_posts');
@@ -51,13 +54,14 @@ describe('XFocus Phase 2 Platform End-to-End', () => {
     for (const p of ov.positions) assert.equal(p.top.length, 5, `${p.slug} top5`);
   });
 
-  it('verifies all 15 Postgres tables and live slate seed (130 active + 3 offseason)', async () => {
+  it('verifies all 15 Postgres tables and live slate seed (130 active + 0 offseason)', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.status, 'ok');
     assert.equal(body.counts.positions, 13);
-    assert.equal(body.counts.accounts, 133); // 130 active slate + 3 MLB offseason profiles
+    assert.equal(body.counts.accounts, 130); // in-season slate only
+    assert.equal(body.counts.offseason_accounts, 0);
     assert.equal(body.counts.qualified_grades, 121);
     assert.equal(body.counts.categories_populated, 13);
     for (const [slug, n] of Object.entries(body.counts.qualified_by_category)) {
@@ -75,6 +79,12 @@ describe('XFocus Phase 2 Platform End-to-End', () => {
     assert.equal(stBody.entries[0].username, '49ers');
     assert.equal(Number(stBody.entries[0].overall_grade), 76.5);
     assert.ok(!stBody.entries.some((e) => ['Yankees', 'Dodgers', 'Mets'].includes(e.username)), 'offseason MLB hidden from board');
+    const sportsPos = posBody.positions.find((p) => p.slug === 'sports-teams');
+    assert.equal(sportsPos.account_count, 10);
+    assert.equal(sportsPos.offseason_count, 0);
+    const inSeason = ['Chiefs', 'Eagles', 'dallascowboys', '49ers', 'RamsNFL', 'Giants', 'BuffaloBills', 'Lakers', 'celtics', 'nyknicks'];
+    const stAll = await (await fetch(`${baseUrl}/api/v1/leaderboards?position=sports-teams&include_unqualified=true&limit=50`)).json();
+    assert.deepEqual(stAll.entries.map((e) => e.username).sort(), [...inSeason].sort());
 
     const tfRes = await fetch(`${baseUrl}/api/v1/leaderboards?position=tech-founders`);
     const tfBody = await tfRes.json();
@@ -227,5 +237,10 @@ describe('XFocus Phase 2 Platform End-to-End', () => {
     const redir = await fetch(`${baseUrl}/account/Chiefs`, { redirect: 'manual' });
     assert.equal(redir.status, 301);
     assert.equal(redir.headers.get('location'), '/u/Chiefs');
+
+    const methodRes = await fetch(`${baseUrl}/methodology`);
+    assert.equal(methodRes.status, 200);
+    const methodHtml = await methodRes.text();
+    assert.ok(methodHtml.includes('id="root"'));
   });
 });

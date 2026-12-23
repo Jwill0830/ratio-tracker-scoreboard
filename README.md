@@ -1,6 +1,6 @@
 # XFocus Web Platform (Phase 2, v1.0)
 
-Standalone XFocus analytics site for X: 0–100 position grades, 13 leaderboards, 195-account seed, shareable OG cards, and on-demand Lite Grades.
+Standalone XFocus analytics site for X: 0–100 position grades, 13 leaderboards, 130-account in-season slate, shareable OG cards, and on-demand Lite Grades.
 
 Public URL: [https://xfocushq.com](https://xfocushq.com)
 
@@ -23,7 +23,7 @@ npm run build
 npm test
 ```
 
-`npm test` runs 7 end-to-end checks covering the 15-table schema, 195-account seed, leaderboards, OG PNGs, Lite Grade flow, editorial guardrails, and dynamic OG meta tags.
+`npm test` runs end-to-end checks covering the 15-table schema, 130-account in-season slate, leaderboards, OG PNGs, Lite Grade flow, editorial guardrails, and dynamic OG meta tags.
 
 ## Render Option B
 

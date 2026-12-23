@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import Methodology from './Methodology.jsx';
 
 function navigate(to, setPath) {
   window.history.pushState({}, '', to);
@@ -203,7 +204,7 @@ export default function App() {
           <>
             <section className="hero">
               <h1>PRO-GRADE ANALYTICS FOR X.</h1>
-              <p>0–100 grades across 13 position groups and 195 tracked accounts. Signal over follower count — anchored at <strong>65 = position avg</strong>.</p>
+              <p>0–100 grades across 13 position groups and 130 in-season tracked accounts. Signal over follower count — anchored at <strong>65 = position avg</strong>.</p>
               <form className="grade-form" onSubmit={submitGradeLookup}>
                 <input className="input" placeholder="Grade any X handle (e.g. Chiefs, tobi, sama)" value={handleInput} onChange={(e) => setHandleInput(e.target.value)} />
                 <button className="btn" type="submit">Grade Handle</button>
@@ -212,7 +213,7 @@ export default function App() {
 
             <div className="section-title">
               <h2>13 POSITION GROUPS</h2>
-              <span className="muted">195 verified accounts</span>
+              <span className="muted">130 in-season accounts</span>
             </div>
             <div className="pills">
               {positions.map((p) => (
@@ -280,7 +281,7 @@ export default function App() {
             {loading && <div className="muted">Loading profile...</div>}
             {!loading && profile?.notFound && (
               <div>
-                <h2 className="display-font">@{userMatch[1]} is not on the 195-account roster yet.</h2>
+                <h2 className="display-font">@{userMatch[1]} is not on the current XFocus slate yet.</h2>
                 <p className="muted">Run an on-demand Lite Grade instead:</p>
                 <button className="btn" onClick={() => onNav(`/grade/${userMatch[1]}`)}>Run Lite Grade for @{userMatch[1]}</button>
               </div>
@@ -376,7 +377,7 @@ export default function App() {
             {loading && <div className="muted">Checking roster & cache...</div>}
             {!loading && liteResult?.status === 'ready' && (
               <>
-                <p className="muted">Source: {liteResult.source === 'roster' ? 'Official 195-account XFocus roster (instant)' : '24h Lite Grade cache'}</p>
+                <p className="muted">Source: {liteResult.source === 'roster' ? 'Official XFocus roster (instant)' : '24h Lite Grade cache'}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                   <GradeBadge grade={liteResult.grade?.overall_grade} isQualified={liteResult.grade?.is_qualified} tierBadge={liteResult.grade?.tier_badge} />
                   {liteResult.source === 'roster' && (
@@ -423,33 +424,7 @@ export default function App() {
           </section>
         )}
 
-        {path === '/methodology' && (
-          <section className="card">
-            <h1 className="display-font" style={{ marginTop: 0, fontSize: 40 }}>XFOCUS METHODOLOGY (v1.2-LOCKED)</h1>
-            <p className="muted" style={{ fontSize: 15, lineHeight: 1.6 }}>
-              Every account is graded on a transparent <strong>0–100 scale</strong> normalized within its position group so <strong>65.0 = position average</strong>.
-              Follower count never buys #1. Accounts with fewer than 5 mature (&ge;24h) non-retweet posts in a weekly window receive <strong>Not Enough Posts</strong>.
-            </p>
-            <div className="metrics-grid metrics-grid-3">
-              {[
-                ['ELITE', '90.0 – 100', '#00E58B', '#04150E'],
-                ['ALL-PRO', '80.0 – 89.9', '#38BDF8', '#04131D'],
-                ['STARTER', '70.0 – 79.9', '#A3E635', '#101904'],
-                ['AVERAGE', '60.0 – 69.9', '#FACC15', '#1C1603'],
-                ['BELOW AVG', '50.0 – 59.9', '#FB923C', '#1E0E03'],
-                ['POOR', '0.0 – 49.9', '#F43F5E', '#FFFFFF'],
-              ].map(([name, range, bg, fg]) => (
-                <div className="metric-tile" key={name} style={{ borderLeft: `4px solid ${bg}` }}>
-                  <div className="metric-label" style={{ color: bg }}>{name}</div>
-                  <div className="metric-val tabular">{range}</div>
-                </div>
-              ))}
-            </div>
-            <p className="muted" style={{ marginTop: 20 }}>
-              <strong>Non-Partisan Policy:</strong> Politicians and Media/Pundits rosters enforce strict 50/50 (&plusmn;1) ideological parity and pure quantitative scoring with zero editorial sentiment adjustments.
-            </p>
-          </section>
-        )}
+        {path === '/methodology' && <Methodology />}
 
         <footer className="footer">
           <span>XFocus (@XFocusHQ) · 65 = position avg</span>

@@ -14,6 +14,17 @@ const LEGACY_DRYRUN_PATHS = [
   resolveDataFile('dry-run-tech-founders-v2.json', '/workspace/xfocus/analytics/dry-run-tech-founders-v2.json'),
 ];
 const DATA_DIR = path.join(__dirname, '..', 'data');
+const OFFSEASON_HANDLES = ['yankees', 'dodgers', 'mets'];
+const OFFSEASON_X_USER_IDS = ['40927173', '23043294', '39367703'];
+
+function isOffseasonRow(row) {
+  if (!row) return false;
+  const status = String(row.status || '').toLowerCase();
+  const tier = String(row.tier || '').toLowerCase();
+  const handle = String(row.username || '').toLowerCase();
+  const id = String(row.x_user_id || '');
+  return status === 'offseason' || tier === 'offseason' || OFFSEASON_HANDLES.includes(handle) || OFFSEASON_X_USER_IDS.includes(id);
+}
 
 export function liveManifestPath() {
   const p = path.join(DATA_DIR, LIVE_MANIFEST);
@@ -54,7 +65,7 @@ export async function ingestGradePayload(db, payload) {
   const allRows = [
     ...(payload.rankings || []).map((r) => ({ ...r, _qualified: true })),
     ...(payload.unqualified || payload.not_enough_posts || []).map((r) => ({ ...r, _qualified: false })),
-  ];
+  ].filter((r) => !isOffseasonRow(r));
 
   let upserted = 0;
   for (const r of allRows) {
@@ -105,7 +116,7 @@ export async function ingestGradePayload(db, payload) {
         isQualified ? (r.overall_grade ?? null) : null,
         isQualified ? (r.raw_composite ?? null) : null,
         isQualified ? (r.power_score ?? r.overall_grade ?? null) : null,
-        isQualified ? (r.tier || 'Average') : (r.status === 'offseason' ? 'Offseason' : 'Not Enough Posts'),
+        isQualified ? (r.tier || 'Average') : 'Not Enough Posts',
         isQualified ? (r.rank_position ?? r.rank ?? null) : null,
         r.rank_delta ?? null,
         r.grade_delta ?? null,
@@ -157,10 +168,11 @@ export async function seedDryRuns(db, paths = DEFAULT_DRYRUN_PATHS) {
 
 /**
  * Apply the live graded slate idempotently:
- *  - upsert live profile data (display name, avatar, followers) for every pulled account
- *  - set roster_status = active | offseason | reserve
+ *  - upsert live profile data (display name, avatar, followers) for every in-season pulled account
+ *  - set roster_status = active | reserve (offseason sports teams are not tracked)
  *  - hide reserve accounts (is_active = FALSE) so stale/never-pulled rows never show on leaderboards
- *  - remove stale grade rows for slate/offseason accounts that are not part of the live dataset
+ *  - delete previously seeded offseason accounts and their grades
+ *  - remove stale grade rows for slate accounts that are not part of the live dataset
  */
 export async function applyLiveSlate(db) {
   const mp = liveManifestPath();
@@ -169,6 +181,7 @@ export async function applyLiveSlate(db) {
   const snapshotAt = manifest.snapshot_at || new Date().toISOString();
 
   for (const acc of manifest.accounts || []) {
+    if (isOffseasonRow(acc)) continue;
     const accRes = await db.query(
       `INSERT INTO accounts (
          x_user_id, username, username_lower, display_name, verified_type,
@@ -222,17 +235,27 @@ export async function applyLiveSlate(db) {
   }
 
   const activeIds = (manifest.active_x_user_ids || []).map(String);
-  const offseasonIds = (manifest.offseason_x_user_ids || []).map(String);
   await db.query(
     `UPDATE accounts SET
        roster_status = CASE
          WHEN x_user_id = ANY($1::text[]) THEN 'active'
-         WHEN x_user_id = ANY($2::text[]) THEN 'offseason'
          ELSE 'reserve' END,
-       is_active = (x_user_id = ANY($1::text[]) OR x_user_id = ANY($2::text[])),
+       is_active = (x_user_id = ANY($1::text[])),
        updated_at = NOW()`,
-    [activeIds, offseasonIds]
+    [activeIds]
   );
+
+  // Drop previously seeded offseason MLB teams (and any leftover roster_status=offseason rows)
+  // so production DBs hide them from health counts, search, menus, and profiles.
+  const removed = await db.query(
+    `DELETE FROM accounts
+     WHERE roster_status = 'offseason'
+        OR username_lower = ANY($1::text[])
+        OR x_user_id = ANY($2::text[])
+     RETURNING id`,
+    [OFFSEASON_HANDLES, OFFSEASON_X_USER_IDS]
+  );
+  const offseasonRemoved = removed.rowCount || 0;
 
   // Drop stale (pre-live) grades for accounts that remain visible, unless they belong to the live dataset.
   const liveComputedAt = manifest.computed_at || null;
@@ -242,13 +265,13 @@ export async function applyLiveSlate(db) {
       `DELETE FROM account_grades ag
        USING accounts a
        WHERE ag.account_id = a.id
-         AND a.roster_status IN ('active', 'offseason')
+         AND a.roster_status = 'active'
          AND ag.computed_at < $1::timestamptz`,
       [liveComputedAt]
     );
     staleRemoved = del.rowCount || 0;
   }
-  return { active: activeIds.length, offseason: offseasonIds.length, stale_removed: staleRemoved };
+  return { active: activeIds.length, offseason: 0, offseason_removed: offseasonRemoved, stale_removed: staleRemoved };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
