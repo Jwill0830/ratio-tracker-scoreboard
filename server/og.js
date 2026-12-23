@@ -1,5 +1,5 @@
 import { Resvg } from '@resvg/resvg-js';
-import { loadTokens, getGradeTier, getPublicBaseUrl, buildFeedCardMetrics, formatCompact } from './tokens.js';
+import { loadTokens, getGradeTier, getPublicBaseUrl, buildFeedCardMetrics, formatCompact, resolveStatus } from './tokens.js';
 
 function esc(str) {
   return String(str ?? '')
@@ -23,7 +23,24 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
   const score = isQualified && gradeRow?.overall_grade !== null && gradeRow?.overall_grade !== undefined
     ? Number(gradeRow.overall_grade).toFixed(1)
     : '—';
-  const tier = getGradeTier(gradeRow?.overall_grade, isQualified);
+  const status = resolveStatus(gradeRow, account);
+  const tier = getGradeTier(gradeRow?.overall_grade, isQualified, status);
+
+  // Dynamic status/tier pill: width follows the label so long labels never spill into the subtitle.
+  const pillLabel = String(tier.label || '');
+  const pillFontSize = pillLabel.length > 12 ? 25 : 32;
+  const pillCharW = pillFontSize * 0.52 + 1.2; // Barlow Condensed 800 uppercase + letter-spacing
+  const pillWidth = Math.max(170, Math.round(pillLabel.length * pillCharW + 56));
+  const subtitleX = 56 + pillWidth + 22;
+  const postsN = gradeRow?.qualifying_posts_n;
+  let subtitle;
+  if (status === 'graded') {
+    subtitle = `${postsN || 0} mature posts graded${gradeRow?.advanced_metrics_json?.window_type === 'rolling_30d' || options.windowType === 'rolling_30d' ? ' · rolling 30 days' : ''}`;
+  } else if (status === 'not_enough_posts') {
+    subtitle = `${postsN ?? 0} mature post${Number(postsN) === 1 ? '' : 's'} · minimum 5 required`;
+  } else {
+    subtitle = tier.subtitle || '';
+  }
   const metrics = gradeRow
     ? buildFeedCardMetrics(gradeRow, account.position_slug || '')
     : [
@@ -44,12 +61,10 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
 
   const tilesSvg = metrics.slice(0, 3).map((m, idx) => {
     const x = 56 + idx * 368;
-    const value = String(m.value ?? '—');
-    const valueSize = value.length > 10 ? 34 : value.length > 7 ? 42 : 52;
     return `
       <rect x="${x}" y="438" width="352" height="148" rx="12" fill="${c.bg.elevated}" stroke="${c.border.subtle}" stroke-width="1.5"/>
       <text x="${x + 26}" y="484" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="22" font-weight="600" letter-spacing="0.5">${esc(m.label.toUpperCase())}</text>
-      <text x="${x + 26}" y="550" fill="${c.text.primary}" font-family="Barlow Condensed, sans-serif" font-size="${valueSize}" font-weight="800">${esc(value)}</text>
+      <text x="${x + 26}" y="550" fill="${c.text.primary}" font-family="Barlow Condensed, sans-serif" font-size="52" font-weight="800">${esc(m.value)}</text>
     `;
   }).join('');
 
@@ -61,7 +76,7 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
 
   <!-- Header -->
   <text x="56" y="88" fill="${c.brand.emerald}" font-family="Barlow Condensed, sans-serif" font-size="34" font-weight="800" letter-spacing="1.5">XFOCUS</text>
-  <text x="214" y="88" fill="${c.text.muted}" font-family="Inter, sans-serif" font-size="22" font-weight="500">@XFocusHQ</text>
+  <text x="172" y="88" fill="${c.text.muted}" font-family="Inter, sans-serif" font-size="22" font-weight="500">@XFocusHQ</text>
   <rect x="780" y="56" width="364" height="44" rx="22" fill="${c.bg.elevated}" stroke="${c.border.strong}" stroke-width="1.5"/>
   <text x="962" y="85" text-anchor="middle" fill="${c.text.primary}" font-family="Inter, sans-serif" font-size="19" font-weight="700" letter-spacing="0.8">${esc(rankBadge)}</text>
 
@@ -70,9 +85,9 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
   <text x="56" y="256" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="30" font-weight="500">@${esc(handle)}${followers ? `  ·  ${esc(followers)}` : ''}</text>
 
   <!-- Status / Tier Pill -->
-  <rect x="56" y="294" width="230" height="54" rx="27" fill="${tier.fill}"/>
-  <text x="171" y="330" text-anchor="middle" fill="${tier.text}" font-family="Barlow Condensed, sans-serif" font-size="32" font-weight="800" letter-spacing="1.2">${esc(tier.label)}</text>
-  <text x="308" y="330" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="22" font-weight="500">${isQualified ? `${gradeRow.qualifying_posts_n || 0} mature posts graded` : 'Minimum 5 mature posts required'}</text>
+  <rect x="56" y="294" width="${pillWidth}" height="54" rx="27" fill="${tier.fill}"/>
+  <text x="${56 + pillWidth / 2}" y="${pillFontSize < 30 ? 329 : 330}" text-anchor="middle" fill="${tier.text}" font-family="Barlow Condensed, sans-serif" font-size="${pillFontSize}" font-weight="800" letter-spacing="1.2">${esc(pillLabel)}</text>
+  <text x="${subtitleX}" y="330" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="22" font-weight="500">${esc(subtitle)}</text>
 
   <!-- Hero Grade Box (Right) -->
   <rect x="850" y="138" width="294" height="252" rx="16" fill="${c.bg.elevated}" stroke="${tier.fill}" stroke-width="3"/>
@@ -92,11 +107,9 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
 export function renderPositionTop5Svg(positionGroup, rows) {
   const tokens = loadTokens();
   const c = tokens.colors;
-  const top5 = rows.slice(0, 5);
+  const top5 = rows.filter((r) => r.is_qualified).slice(0, 5);
   const footerUrl = cleanHostUrl(`/positions/${positionGroup.slug}`);
   const anchor = tokens.brand?.methodologyAnchor || '65 = position avg';
-  const positionTitle = String(positionGroup.display_name || '').toUpperCase();
-  const positionTitleSize = positionTitle.length > 28 ? 24 : positionTitle.length > 18 ? 30 : 36;
 
   const rowsSvg = top5.map((r, idx) => {
     const y = 148 + idx * 88;
@@ -120,7 +133,7 @@ export function renderPositionTop5Svg(positionGroup, rows) {
   <rect x="28" y="28" width="1144" height="6" rx="3" fill="${c.brand.emerald}"/>
 
   <text x="56" y="88" fill="${c.brand.emerald}" font-family="Barlow Condensed, sans-serif" font-size="34" font-weight="800" letter-spacing="1.5">XFOCUS TOP 5</text>
-  <text x="360" y="88" fill="${c.text.primary}" font-family="Barlow Condensed, sans-serif" font-size="${positionTitleSize}" font-weight="800">${esc(positionTitle)}</text>
+  <text x="276" y="88" fill="${c.text.primary}" font-family="Barlow Condensed, sans-serif" font-size="40" font-weight="800">${esc(positionGroup.display_name.toUpperCase())}</text>
   <text x="1144" y="88" text-anchor="end" fill="${c.text.secondary}" font-family="Inter, sans-serif" font-size="22" font-weight="600">POWER RANKINGS</text>
 
   ${rowsSvg}

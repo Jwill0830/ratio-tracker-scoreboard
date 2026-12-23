@@ -4,9 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { createDb } from './db.js';
-import { loadTokens, getGradeTier, getPublicBaseUrl, buildFeedCardMetrics } from './tokens.js';
+import { loadTokens, getGradeTier, getPublicBaseUrl, buildFeedCardMetrics, resolveStatus, STATUS_BADGES } from './tokens.js';
 import { seedRoster } from './seed-roster.js';
-import { ingestGradePayload, seedDryRuns } from './seed-dryruns.js';
+import { ingestGradePayload, seedDryRuns, applyLiveSlate } from './seed-dryruns.js';
 import { renderAccountCardSvg, renderPositionTop5Svg, svgToPng } from './og.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -57,11 +57,22 @@ export async function createApp(options = {}) {
   // --- Health & Meta ---
   app.get('/api/health', async (_req, res) => {
     try {
-      const [posRes, accRes, gradeRes] = await Promise.all([
+      const [posRes, accRes, gradeRes, catRes, offRes] = await Promise.all([
         db.query('SELECT COUNT(*)::int AS count FROM position_groups'),
         db.query('SELECT COUNT(*)::int AS count FROM accounts WHERE is_active = TRUE'),
-        db.query('SELECT COUNT(*)::int AS count FROM account_grades WHERE is_qualified = TRUE'),
+        db.query(`SELECT COUNT(*)::int AS count FROM account_grades ag JOIN accounts a ON a.id = ag.account_id
+                  WHERE ag.is_qualified = TRUE AND a.is_active = TRUE
+                    AND ag.id = (SELECT g.id FROM account_grades g WHERE g.account_id = a.id ORDER BY g.computed_at DESC, g.id DESC LIMIT 1)`),
+        db.query(`SELECT pg.slug, COUNT(DISTINCT a.id)::int AS qualified
+                  FROM position_groups pg
+                  LEFT JOIN account_positions ap ON ap.position_group_id = pg.id AND ap.is_primary = TRUE
+                  LEFT JOIN accounts a ON a.id = ap.account_id AND a.is_active = TRUE
+                    AND EXISTS (SELECT 1 FROM account_grades ag WHERE ag.account_id = a.id AND ag.is_qualified = TRUE
+                      AND ag.id = (SELECT g.id FROM account_grades g WHERE g.account_id = a.id ORDER BY g.computed_at DESC, g.id DESC LIMIT 1))
+                  GROUP BY pg.slug ORDER BY pg.slug`),
+        db.query(`SELECT COUNT(*)::int AS count FROM accounts WHERE roster_status = 'offseason'`),
       ]);
+      const categories = Object.fromEntries(catRes.rows.map((r) => [r.slug, r.qualified]));
       res.json({
         status: 'ok',
         driver: db.driver,
@@ -70,6 +81,9 @@ export async function createApp(options = {}) {
           positions: posRes.rows[0].count,
           accounts: accRes.rows[0].count,
           qualified_grades: gradeRes.rows[0].count,
+          offseason_accounts: offRes.rows[0].count,
+          categories_populated: Object.values(categories).filter((n) => n > 0).length,
+          qualified_by_category: categories,
         },
       });
     } catch (err) {
@@ -88,15 +102,58 @@ export async function createApp(options = {}) {
         pg.id, pg.slug, pg.display_name, pg.group_tier, pg.pull_day_of_week,
         pg.live_sweep_tier, pg.weekly_post_cap,
         COUNT(DISTINCT ap.account_id)::int AS account_count,
-        COUNT(DISTINCT CASE WHEN ag.is_qualified THEN ag.account_id END)::int AS graded_count
+        COUNT(DISTINCT CASE WHEN ag.is_qualified AND a.is_active THEN ag.account_id END)::int AS graded_count,
+        COUNT(DISTINCT CASE WHEN a.roster_status = 'offseason' THEN a.id END)::int AS offseason_count
       FROM position_groups pg
       LEFT JOIN account_positions ap ON ap.position_group_id = pg.id AND ap.is_primary = TRUE
-      LEFT JOIN account_grades ag ON ag.position_group_id = pg.id
+      LEFT JOIN accounts a ON a.id = ap.account_id
+      LEFT JOIN LATERAL (
+        SELECT g.account_id, g.is_qualified FROM account_grades g WHERE g.account_id = ap.account_id ORDER BY g.computed_at DESC, g.id DESC LIMIT 1
+      ) ag ON TRUE
       WHERE pg.is_active = TRUE
       GROUP BY pg.id
       ORDER BY pg.id ASC
     `);
     res.json({ positions: rows });
+  });
+
+  app.get('/api/v1/positions/overview', async (req, res) => {
+    const perPosition = Math.min(Math.max(parseInt(req.query.limit || '5', 10) || 5, 1), 10);
+    const { rows: pgs } = await db.query(`SELECT id, slug, display_name FROM position_groups WHERE is_active = TRUE ORDER BY id ASC`);
+    const out = [];
+    for (const pg of pgs) {
+      const { rows } = await db.query(`
+        SELECT a.x_user_id, a.username, a.display_name, a.profile_image_url_400, a.ideological_lane,
+               ag.overall_grade, ag.rank_position, ag.median_views, ag.top5_subline, ag.qualifying_posts_n,
+               ag.advanced_metrics_json, ag.is_qualified
+        FROM accounts a
+        JOIN account_positions ap ON ap.account_id = a.id AND ap.is_primary = TRUE
+        JOIN LATERAL (
+          SELECT * FROM account_grades g WHERE g.account_id = a.id ORDER BY g.computed_at DESC, g.id DESC LIMIT 1
+        ) ag ON TRUE
+        WHERE ap.position_group_id = $1 AND a.is_active = TRUE AND ag.is_qualified = TRUE
+        ORDER BY ag.rank_position ASC NULLS LAST, ag.overall_grade DESC
+        LIMIT $2
+      `, [pg.id, perPosition]);
+      const win = await db.query(`
+        SELECT gp.period_type, ag.window_start, ag.window_end
+        FROM account_grades ag
+        JOIN accounts a ON a.id = ag.account_id
+        JOIN grading_periods gp ON gp.id = ag.grading_period_id
+        JOIN account_positions ap ON ap.account_id = a.id AND ap.is_primary = TRUE
+        WHERE ap.position_group_id = $1 AND a.is_active = TRUE
+        ORDER BY ag.computed_at DESC LIMIT 1
+      `, [pg.id]);
+      out.push({
+        slug: pg.slug,
+        display_name: pg.display_name,
+        window_type: win.rows[0]?.period_type || null,
+        window_start: win.rows[0]?.window_start || null,
+        window_end: win.rows[0]?.window_end || null,
+        top: rows.map((r) => ({ ...r, tier_badge: getGradeTier(r.overall_grade, r.is_qualified) })),
+      });
+    }
+    res.json({ positions: out, per_position: perPosition });
   });
 
   app.get('/api/v1/leaderboards', async (req, res) => {
@@ -116,9 +173,12 @@ export async function createApp(options = {}) {
     }
     params.push(limit);
 
+    const qualifiedOnly = String(req.query.include_unqualified || '') !== 'true';
+    if (qualifiedOnly) where.push('COALESCE(ag.is_qualified, FALSE) = TRUE');
+
     const { rows } = await db.query(`
       SELECT
-        a.x_user_id, a.username, a.display_name, a.verified_type,
+        a.x_user_id, a.username, a.display_name, a.verified_type, a.roster_status,
         a.profile_image_url_400, a.ideological_lane,
         pg.slug AS position_slug, pg.display_name AS position_display_name,
         snap.followers_count, snap.following_count, snap.tweet_count,
@@ -156,9 +216,12 @@ export async function createApp(options = {}) {
     `, params);
 
     const formatted = rows.map((r) => {
-      const tierInfo = getGradeTier(r.overall_grade, r.is_qualified);
+      const status = resolveStatus(r.overall_grade === undefined && r.qualifying_posts_n === undefined ? null : r, r);
+      const tierInfo = getGradeTier(r.overall_grade, r.is_qualified, status);
       return {
         ...r,
+        status,
+        window_type: r.advanced_metrics_json?.window_type || null,
         tier_badge: tierInfo,
         feed_card_metrics: buildFeedCardMetrics(r, r.position_slug),
       };
@@ -205,14 +268,19 @@ export async function createApp(options = {}) {
     `, [account.id]);
 
     const latestGrade = gradesRes.rows[0] || null;
-    const tierBadge = getGradeTier(latestGrade?.overall_grade, Boolean(latestGrade?.is_qualified));
+    const profileStatus = resolveStatus(latestGrade, account);
+    const tierBadge = getGradeTier(latestGrade?.overall_grade, Boolean(latestGrade?.is_qualified), profileStatus);
     const tokens = loadTokens();
 
     res.json({
       account,
+      status: profileStatus,
+      status_badge: profileStatus === 'graded' ? null : { ...STATUS_BADGES[profileStatus] },
       latest_grade: latestGrade
         ? {
             ...latestGrade,
+            status: profileStatus,
+            window_type: latestGrade.advanced_metrics_json?.window_type || latestGrade.period_type || null,
             tier_badge: tierBadge,
             feed_card_metrics: buildFeedCardMetrics(latestGrade, account.position_slug),
           }
@@ -770,8 +838,8 @@ export async function createApp(options = {}) {
       LEFT JOIN LATERAL (
         SELECT * FROM account_grades g WHERE g.account_id = a.id ORDER BY g.computed_at DESC, g.id DESC LIMIT 1
       ) ag ON TRUE
-      WHERE ap.position_group_id = $1
-      ORDER BY COALESCE(ag.is_qualified, FALSE) DESC, ag.overall_grade DESC NULLS LAST
+      WHERE ap.position_group_id = $1 AND a.is_active = TRUE AND COALESCE(ag.is_qualified, FALSE) = TRUE
+      ORDER BY ag.overall_grade DESC NULLS LAST
       LIMIT 5
     `, [pg.id]);
     const svg = renderPositionTop5Svg(pg, rowsRes.rows);
@@ -848,11 +916,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { rows } = await db.query('SELECT COUNT(*)::int AS count FROM position_groups');
     if ((rows[0]?.count || 0) === 0) {
       const rosterRes = await seedRoster(db);
-      const dryRes = await seedDryRuns(db);
-      console.log(`[xfocus-web] auto-seeded positions=${rosterRes.positions} accounts=${rosterRes.accounts} dryruns=${dryRes.length}`);
+      console.log(`[xfocus-web] auto-seeded positions=${rosterRes.positions} accounts=${rosterRes.accounts}`);
     }
+    // Idempotent live-data sync on every boot: roster/profile refresh + slate status + all live grade files.
+    const slate = await applyLiveSlate(db);
+    const dryRes = await seedDryRuns(db);
+    console.log(`[xfocus-web] grade sync slate=${JSON.stringify(slate)} payloads=${dryRes.length} upserted=${dryRes.reduce((n, r) => n + r.upserted, 0)}`);
   }
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`[xfocus-web] listening on http://0.0.0.0:${port}`);
+  app.listen(port, () => {
+    console.log(`[xfocus-web] listening on http://localhost:${port}`);
   });
 }

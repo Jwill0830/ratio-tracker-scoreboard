@@ -8,15 +8,32 @@ const resolveDataFile = (name, fallback) => {
   const bundled = path.join(__dirname, '..', 'data', name);
   return fs.existsSync(bundled) ? bundled : fallback;
 };
-const DEFAULT_DRYRUN_PATHS = [
+const LIVE_MANIFEST = 'live-manifest-v1.json';
+const LEGACY_DRYRUN_PATHS = [
   resolveDataFile('dry-run-sports-teams-v2.json', '/workspace/xfocus/analytics/dry-run-sports-teams-v2.json'),
   resolveDataFile('dry-run-tech-founders-v2.json', '/workspace/xfocus/analytics/dry-run-tech-founders-v2.json'),
 ];
+const DATA_DIR = path.join(__dirname, '..', 'data');
+
+export function liveManifestPath() {
+  const p = path.join(DATA_DIR, LIVE_MANIFEST);
+  return fs.existsSync(p) ? p : null;
+}
+
+function liveGradePaths() {
+  const mp = liveManifestPath();
+  if (!mp) return null;
+  const manifest = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  return (manifest.grade_files || []).map((f) => path.join(DATA_DIR, f)).filter((f) => fs.existsSync(f));
+}
+
+const DEFAULT_DRYRUN_PATHS = liveGradePaths() || LEGACY_DRYRUN_PATHS;
 
 export async function ingestGradePayload(db, payload) {
-  const posRes = await db.query(`SELECT id FROM position_groups WHERE slug = $1`, [payload.position_group]);
+  const positionSlug = payload.position_group || payload.position_slug;
+  const posRes = await db.query(`SELECT id FROM position_groups WHERE slug = $1`, [positionSlug]);
   if (posRes.rows.length === 0) {
-    throw new Error(`Unknown position_group: ${payload.position_group}`);
+    throw new Error(`Unknown position_group: ${positionSlug}`);
   }
   const positionGroupId = posRes.rows[0].id;
 
@@ -88,17 +105,21 @@ export async function ingestGradePayload(db, payload) {
         isQualified ? (r.overall_grade ?? null) : null,
         isQualified ? (r.raw_composite ?? null) : null,
         isQualified ? (r.power_score ?? r.overall_grade ?? null) : null,
-        isQualified ? (r.tier || 'Average') : 'Not Enough Posts',
+        isQualified ? (r.tier || 'Average') : (r.status === 'offseason' ? 'Offseason' : 'Not Enough Posts'),
         isQualified ? (r.rank_position ?? r.rank ?? null) : null,
         r.rank_delta ?? null,
         r.grade_delta ?? null,
         r.qualifying_posts_n ?? 0,
         isQualified,
-        r.median_views ?? 0,
+        r.median_views ?? null,
         r.ratio_wl || '0-0',
         JSON.stringify(r.subgrades_json || {}),
         JSON.stringify(r.raw_metrics_json || {}),
-        JSON.stringify(r.advanced_metrics_json || {}),
+        JSON.stringify({
+          ...(r.advanced_metrics_json || {}),
+          ...(r.status ? { status: r.status } : {}),
+          window_type: r.window_type || payload.window_type || 'weekly',
+        }),
         JSON.stringify(r.feed_card_metrics || []),
         r.top5_subline || null,
         payload.computed_at || new Date().toISOString(),
@@ -121,7 +142,7 @@ export async function ingestGradePayload(db, payload) {
     [gradingPeriodId]
   );
 
-  return { position_group: payload.position_group, grading_period_id: gradingPeriodId, upserted };
+  return { position_group: positionSlug, grading_period_id: gradingPeriodId, upserted };
 }
 
 export async function seedDryRuns(db, paths = DEFAULT_DRYRUN_PATHS) {
@@ -134,9 +155,106 @@ export async function seedDryRuns(db, paths = DEFAULT_DRYRUN_PATHS) {
   return results;
 }
 
+/**
+ * Apply the live graded slate idempotently:
+ *  - upsert live profile data (display name, avatar, followers) for every pulled account
+ *  - set roster_status = active | offseason | reserve
+ *  - hide reserve accounts (is_active = FALSE) so stale/never-pulled rows never show on leaderboards
+ *  - remove stale grade rows for slate/offseason accounts that are not part of the live dataset
+ */
+export async function applyLiveSlate(db) {
+  const mp = liveManifestPath();
+  if (!mp) return null;
+  const manifest = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  const snapshotAt = manifest.snapshot_at || new Date().toISOString();
+
+  for (const acc of manifest.accounts || []) {
+    const accRes = await db.query(
+      `INSERT INTO accounts (
+         x_user_id, username, username_lower, display_name, verified_type,
+         profile_image_url, profile_image_url_400, ideological_lane, is_active, roster_status
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, TRUE, 'active')
+       ON CONFLICT (x_user_id) DO UPDATE SET
+         username = EXCLUDED.username,
+         username_lower = EXCLUDED.username_lower,
+         display_name = EXCLUDED.display_name,
+         verified_type = EXCLUDED.verified_type,
+         profile_image_url = COALESCE(EXCLUDED.profile_image_url, accounts.profile_image_url),
+         profile_image_url_400 = COALESCE(EXCLUDED.profile_image_url_400, accounts.profile_image_url_400),
+         updated_at = NOW()
+       RETURNING id`,
+      [
+        String(acc.x_user_id),
+        acc.username,
+        acc.username.toLowerCase(),
+        acc.display_name || acc.username,
+        acc.verified_type || 'none',
+        acc.profile_image_url || null,
+        acc.profile_image_url_400 || null,
+        acc.ideological_lane || null,
+      ]
+    );
+    const accountId = accRes.rows[0].id;
+    if (acc.position_slug) {
+      const pgRes = await db.query(`SELECT id FROM position_groups WHERE slug = $1`, [acc.position_slug]);
+      if (pgRes.rows.length > 0) {
+        await db.query(
+          `INSERT INTO account_positions (account_id, position_group_id, is_primary)
+           VALUES ($1, $2, TRUE)
+           ON CONFLICT (account_id, position_group_id) DO UPDATE SET is_primary = TRUE`,
+          [accountId, pgRes.rows[0].id]
+        );
+      }
+    }
+    if (acc.followers_count !== undefined && acc.followers_count !== null) {
+      await db.query(
+        `INSERT INTO account_snapshots (account_id, followers_count, following_count, tweet_count, listed_count, snapshot_at)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT (account_id, snapshot_at) DO UPDATE SET
+           followers_count = EXCLUDED.followers_count,
+           following_count = EXCLUDED.following_count,
+           tweet_count = EXCLUDED.tweet_count,
+           listed_count = EXCLUDED.listed_count`,
+        [accountId, acc.followers_count || 0, acc.following_count || 0, acc.tweet_count || 0, acc.listed_count || 0, snapshotAt]
+      );
+    }
+  }
+
+  const activeIds = (manifest.active_x_user_ids || []).map(String);
+  const offseasonIds = (manifest.offseason_x_user_ids || []).map(String);
+  await db.query(
+    `UPDATE accounts SET
+       roster_status = CASE
+         WHEN x_user_id = ANY($1::text[]) THEN 'active'
+         WHEN x_user_id = ANY($2::text[]) THEN 'offseason'
+         ELSE 'reserve' END,
+       is_active = (x_user_id = ANY($1::text[]) OR x_user_id = ANY($2::text[])),
+       updated_at = NOW()`,
+    [activeIds, offseasonIds]
+  );
+
+  // Drop stale (pre-live) grades for accounts that remain visible, unless they belong to the live dataset.
+  const liveComputedAt = manifest.computed_at || null;
+  let staleRemoved = 0;
+  if (liveComputedAt) {
+    const del = await db.query(
+      `DELETE FROM account_grades ag
+       USING accounts a
+       WHERE ag.account_id = a.id
+         AND a.roster_status IN ('active', 'offseason')
+         AND ag.computed_at < $1::timestamptz`,
+      [liveComputedAt]
+    );
+    staleRemoved = del.rowCount || 0;
+  }
+  return { active: activeIds.length, offseason: offseasonIds.length, stale_removed: staleRemoved };
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const db = await createDb({ autoMigrate: true });
+  const slate = await applyLiveSlate(db);
   const results = await seedDryRuns(db);
-  console.log('[seed:dryruns]', JSON.stringify(results));
+  console.log('[seed:dryruns]', JSON.stringify({ slate, results }));
   await db.close();
 }

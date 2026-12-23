@@ -1,0 +1,510 @@
+{
+  "model_version": "v1.2-locked",
+  "position_slug": "creators",
+  "window_type": "rolling_30d",
+  "window_start": "2026-11-22T06:00:00Z",
+  "window_end": "2026-12-22T06:00:00Z",
+  "captured_at": "2026-12-23T07:13:58Z",
+  "position_post_ee_median": 0.018066,
+  "position_normalization": {
+    "ee": {
+      "median": -1.71086,
+      "spread": 0.343221,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": 0.065312,
+      "spread": 0.246797,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.41055,
+      "spread": 0.015252,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.5,
+      "spread": 1.0,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.460561,
+      "spread": 0.202057,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.077083,
+      "spread": 0.038485,
+      "transform": "linear"
+    }
+  },
+  "qualified_count": 8,
+  "unqualified_count": 2,
+  "rankings": [
+    {
+      "rank_position": 1,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "326756275",
+      "username": "hasanthehun",
+      "display_name": "hasanabi",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1915957431299100672/uIhGgd8B_400x400.jpg",
+      "followers_count": 1819056,
+      "qualifying_posts_n": 47,
+      "is_qualified": true,
+      "overall_grade": 74.0,
+      "raw_composite": 75.9,
+      "power_score": 74.0,
+      "tier": "Starter",
+      "median_views": 203539,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "203.5K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "58.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "4.7% eng/view"
+        }
+      ],
+      "top5_subline": "203.5K views \u00b7 58.7 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 83.0,
+        "rfp": 58.7,
+        "arc": 86.6,
+        "rwl": 65.0,
+        "con": 71.7,
+        "oid": 93.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.047388,
+        "rfp": -0.012222,
+        "arc": 0.432873,
+        "rwl": 0.5,
+        "con": 0.534351,
+        "oid": 0.170213
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 2,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1040214455525797888",
+      "username": "ishowspeedsui",
+      "display_name": "Speed\u2b50\ufe0f",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1362579425804644353/8L3BctZn_400x400.jpg",
+      "followers_count": 4222220,
+      "qualifying_posts_n": 8,
+      "is_qualified": true,
+      "overall_grade": 68.5,
+      "raw_composite": 72.8,
+      "power_score": 68.5,
+      "tier": "Average",
+      "median_views": 1212482,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "1.2M"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "87.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.5% eng/view"
+        }
+      ],
+      "top5_subline": "1.2M views \u00b7 87.6 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 71.2,
+        "rfp": 87.6,
+        "arc": 74.1,
+        "rwl": 65.0,
+        "con": 70.6,
+        "oid": 64.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.024822,
+        "rfp": 0.451966,
+        "arc": 0.418301,
+        "rwl": 0.5,
+        "con": 0.520945,
+        "oid": 0.075
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 3,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "337337691",
+      "username": "LudwigAhgren",
+      "display_name": "ludwig",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1588259399990054913/DNWUlfet_400x400.jpg",
+      "followers_count": 1907452,
+      "qualifying_posts_n": 10,
+      "is_qualified": true,
+      "overall_grade": 67.7,
+      "raw_composite": 70.3,
+      "power_score": 67.7,
+      "tier": "Average",
+      "median_views": 356427,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "356.4K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "75.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.4% eng/view"
+        }
+      ],
+      "top5_subline": "356.4K views \u00b7 75.6 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 70.4,
+        "rfp": 75.6,
+        "arc": 66.8,
+        "rwl": 65.0,
+        "con": 81.1,
+        "oid": 61.4
+      },
+      "raw_metrics_json": {
+        "ee": 0.023965,
+        "rfp": 0.213585,
+        "arc": 0.411936,
+        "rwl": 0.5,
+        "con": 0.659342,
+        "oid": 0.07
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 4,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "29873662",
+      "username": "MKBHD",
+      "display_name": "Marques Brownlee",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1990855181785759745/CP3H7WsL_400x400.jpg",
+      "followers_count": 6188423,
+      "qualifying_posts_n": 24,
+      "is_qualified": true,
+      "overall_grade": 67.0,
+      "raw_composite": 67.8,
+      "power_score": 67.0,
+      "tier": "Average",
+      "median_views": 859413,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "859.4K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "72.1"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.0% eng/view"
+        }
+      ],
+      "top5_subline": "859.4K views \u00b7 72.1 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 66.6,
+        "rfp": 72.1,
+        "arc": 68.9,
+        "rwl": 65.0,
+        "con": 67.3,
+        "oid": 66.1
+      },
+      "raw_metrics_json": {
+        "ee": 0.020302,
+        "rfp": 0.161359,
+        "arc": 0.413722,
+        "rwl": 0.5,
+        "con": 0.484963,
+        "oid": 0.079167
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 5,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "2708191476",
+      "username": "Valkyrae",
+      "display_name": "RAE",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2010146301015658496/qodhirm6_400x400.jpg",
+      "followers_count": 2921259,
+      "qualifying_posts_n": 10,
+      "is_qualified": true,
+      "overall_grade": 62.1,
+      "raw_composite": 59.3,
+      "power_score": 62.1,
+      "tier": "Average",
+      "median_views": 435091,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "435.1K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "70.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.8% eng/view"
+        }
+      ],
+      "top5_subline": "435.1K views \u00b7 70.8 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 63.4,
+        "rfp": 70.8,
+        "arc": 63.3,
+        "rwl": 65.0,
+        "con": 62.7,
+        "oid": 25.3
+      },
+      "raw_metrics_json": {
+        "ee": 0.017704,
+        "rfp": 0.142846,
+        "arc": 0.409163,
+        "rwl": 0.5,
+        "con": 0.43616,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 6,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "2455740283",
+      "username": "MrBeast",
+      "display_name": "MrBeast",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2109534182598733824/lxdYUUP5_400x400.jpg",
+      "followers_count": 35102912,
+      "qualifying_posts_n": 21,
+      "is_qualified": true,
+      "overall_grade": 59.3,
+      "raw_composite": 56.6,
+      "power_score": 59.3,
+      "tier": "Below Average",
+      "median_views": 2325466,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "2.3M"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "55.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.8% eng/view"
+        }
+      ],
+      "top5_subline": "2.3M views \u00b7 55.8 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 44.0,
+        "rfp": 55.8,
+        "arc": 49.3,
+        "rwl": 65.0,
+        "con": 39.9,
+        "oid": 89.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.00822,
+        "rfp": -0.047032,
+        "arc": 0.39894,
+        "rwl": 0.5,
+        "con": 0.215903,
+        "oid": 0.147619
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 7,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "581301629",
+      "username": "jakepaul",
+      "display_name": "Jake Paul",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1976638310517817344/6AxWkIIP_400x400.jpg",
+      "followers_count": 4437078,
+      "qualifying_posts_n": 23,
+      "is_qualified": true,
+      "overall_grade": 54.8,
+      "raw_composite": 50.3,
+      "power_score": 54.8,
+      "tier": "Below Average",
+      "median_views": 228369,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "228.4K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "35.3"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.7% eng/view"
+        }
+      ],
+      "top5_subline": "228.4K views \u00b7 35.3 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 40.6,
+        "rfp": 35.3,
+        "arc": 60.1,
+        "rwl": 65.0,
+        "con": 39.5,
+        "oid": 69.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.00717,
+        "rfp": -0.291395,
+        "arc": 0.406737,
+        "rwl": 0.5,
+        "con": 0.211979,
+        "oid": 0.086957
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    },
+    {
+      "rank_position": 8,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "410409666",
+      "username": "LoganPaul",
+      "display_name": "Logan Paul",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1401837042934468611/okzqIoMb_400x400.jpg",
+      "followers_count": 6309160,
+      "qualifying_posts_n": 19,
+      "is_qualified": true,
+      "overall_grade": 43.2,
+      "raw_composite": 31.8,
+      "power_score": 43.2,
+      "tier": "Poor",
+      "median_views": 121541,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "121.5K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "11.9"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.4% eng/view"
+        }
+      ],
+      "top5_subline": "121.5K views \u00b7 11.9 punch \u00b7 30d",
+      "subgrades_json": {
+        "ee": 29.7,
+        "rfp": 11.9,
+        "arc": 9.2,
+        "rwl": 65.0,
+        "con": 39.0,
+        "oid": 43.3
+      },
+      "raw_metrics_json": {
+        "ee": 0.004401,
+        "rfp": -0.695253,
+        "arc": 0.358248,
+        "rwl": 0.5,
+        "con": 0.206325,
+        "oid": 0.036842
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "rolling_30d"
+    }
+  ],
+  "unqualified": [
+    {
+      "rank_position": null,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "785651770697523200",
+      "username": "xQc",
+      "display_name": "xQc",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1948335986007474176/diqK-2Jj_400x400.jpg",
+      "followers_count": 1676236,
+      "qualifying_posts_n": 3,
+      "is_qualified": false,
+      "overall_grade": null,
+      "raw_composite": null,
+      "power_score": null,
+      "tier": "Not Enough Posts",
+      "status": "not_enough_posts",
+      "median_views": 1791008
+    },
+    {
+      "rank_position": null,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "830435768514596866",
+      "username": "KaiCenat",
+      "display_name": "Kai Cenat",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2001015256663949316/X75Sm7jo_400x400.jpg",
+      "followers_count": 3139547,
+      "qualifying_posts_n": 3,
+      "is_qualified": false,
+      "overall_grade": null,
+      "raw_composite": null,
+      "power_score": null,
+      "tier": "Not Enough Posts",
+      "status": "not_enough_posts",
+      "median_views": 8402815
+    }
+  ],
+  "position_group": "creators",
+  "window_label": "Rolling 30-day",
+  "period_label": "Rolling 30-day \u00b7 2026-11-22 to 2026-12-22"
+}

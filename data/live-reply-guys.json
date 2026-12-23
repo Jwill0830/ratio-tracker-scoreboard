@@ -1,0 +1,600 @@
+{
+  "model_version": "v1.2-locked",
+  "position_slug": "reply-guys",
+  "window_type": "weekly",
+  "window_start": "2026-12-15T06:00:00Z",
+  "window_end": "2026-12-22T06:00:00Z",
+  "captured_at": "2026-12-23T07:13:58Z",
+  "position_post_ee_median": 0.031561,
+  "position_normalization": {
+    "ee": {
+      "median": -1.446022,
+      "spread": 0.267259,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": -0.603656,
+      "spread": 0.32638,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.438231,
+      "spread": 0.056685,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.5,
+      "spread": 0.112108,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.453824,
+      "spread": 0.120077,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.018492,
+      "spread": 0.069981,
+      "transform": "linear"
+    }
+  },
+  "qualified_count": 10,
+  "unqualified_count": 0,
+  "rankings": [
+    {
+      "rank_position": 1,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1099579684981944320",
+      "username": "WallStreetApes",
+      "display_name": "Wall Street Apes",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1593753619148382208/YYzzCs6C_400x400.jpg",
+      "followers_count": 1458766,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 81.1,
+      "raw_composite": 82.4,
+      "power_score": 81.1,
+      "tier": "All-Pro",
+      "median_views": 96593,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "96.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "82.2"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "26.7%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 97.3 dunk score",
+      "subgrades_json": {
+        "ee": 78.9,
+        "rfp": 82.2,
+        "arc": 94.1,
+        "rwl": 65.0,
+        "con": 76.0,
+        "oid": 97.3
+      },
+      "raw_metrics_json": {
+        "ee": 0.058826,
+        "rfp": -0.25444,
+        "arc": 0.581602,
+        "rwl": 0.5,
+        "con": 0.529318,
+        "oid": 0.266667
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 2,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1043185714437992449",
+      "username": "catturd2",
+      "display_name": "Catturd \u2122",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1043187066832650240/6iaOQ7xL_400x400.jpg",
+      "followers_count": 4029666,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 79.5,
+      "raw_composite": 80.7,
+      "power_score": 79.5,
+      "tier": "Starter",
+      "median_views": 81753,
+      "ratio_wl": "3-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "81.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "59.0"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "22.3%"
+        }
+      ],
+      "top5_subline": "3 dunks \u00b7 95.7 dunk score",
+      "subgrades_json": {
+        "ee": 69.6,
+        "rfp": 59.0,
+        "arc": 70.4,
+        "rwl": 90.4,
+        "con": 70.6,
+        "oid": 95.7
+      },
+      "raw_metrics_json": {
+        "ee": 0.041102,
+        "rfp": -0.701975,
+        "arc": 0.454581,
+        "rwl": 0.714286,
+        "con": 0.48967,
+        "oid": 0.222667
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 3,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1552795969959636992",
+      "username": "EndWokeness",
+      "display_name": "End Wokeness",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1563691268793946117/OedvhFeS_400x400.jpg",
+      "followers_count": 3876207,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 78.3,
+      "raw_composite": 79.4,
+      "power_score": 78.3,
+      "tier": "Starter",
+      "median_views": 204194,
+      "ratio_wl": "4-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "204.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "80.8"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "11.1%"
+        }
+      ],
+      "top5_subline": "4 dunks \u00b7 85.1 dunk score",
+      "subgrades_json": {
+        "ee": 72.5,
+        "rfp": 80.8,
+        "arc": 69.8,
+        "rwl": 92.5,
+        "con": 56.6,
+        "oid": 85.1
+      },
+      "raw_metrics_json": {
+        "ee": 0.045604,
+        "rfp": -0.290103,
+        "arc": 0.452566,
+        "rwl": 0.75,
+        "con": 0.403506,
+        "oid": 0.110703
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 4,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "818893114979061761",
+      "username": "JoJoFromJerz",
+      "display_name": "Jo",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1854288163943952395/VF2fJhZx_400x400.jpg",
+      "followers_count": 1078161,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 77.4,
+      "raw_composite": 78.4,
+      "power_score": 77.4,
+      "tier": "Starter",
+      "median_views": 15538,
+      "ratio_wl": "5-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "15.5K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "43.9"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "8.1%"
+        }
+      ],
+      "top5_subline": "5 dunks \u00b7 80.0 dunk score",
+      "subgrades_json": {
+        "ee": 84.8,
+        "rfp": 43.9,
+        "arc": 54.3,
+        "rwl": 93.9,
+        "con": 73.4,
+        "oid": 80.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.078845,
+        "rfp": -0.936386,
+        "arc": 0.408219,
+        "rwl": 0.777778,
+        "con": 0.50961,
+        "oid": 0.081444
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 5,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "132339474",
+      "username": "EdKrassen",
+      "display_name": "Ed Krassenstein",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1700155431757193216/4iMzq_Tk_400x400.jpg",
+      "followers_count": 1098549,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 63.5,
+      "raw_composite": 63.4,
+      "power_score": 63.5,
+      "tier": "Average",
+      "median_views": 44013,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "44.0K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "71.4"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "1.0%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 62.8 dunk score",
+      "subgrades_json": {
+        "ee": 59.8,
+        "rfp": 71.4,
+        "arc": 64.5,
+        "rwl": 65.0,
+        "con": 62.6,
+        "oid": 62.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.029967,
+        "rfp": -0.491116,
+        "arc": 0.436768,
+        "rwl": 0.5,
+        "con": 0.438913,
+        "oid": 0.010492
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 6,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1389913567671975937",
+      "username": "cb_doge",
+      "display_name": "DogeDesigner",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1498070100393754625/C2V-fbll_400x400.jpg",
+      "followers_count": 1907725,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 63.2,
+      "raw_composite": 63.0,
+      "power_score": 63.2,
+      "tier": "Average",
+      "median_views": 40556,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "40.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "57.2"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "0.6%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 61.4 dunk score",
+      "subgrades_json": {
+        "ee": 60.2,
+        "rfp": 57.2,
+        "arc": 78.9,
+        "rwl": 65.0,
+        "con": 68.9,
+        "oid": 61.4
+      },
+      "raw_metrics_json": {
+        "ee": 0.030321,
+        "rfp": -0.730383,
+        "arc": 0.484686,
+        "rwl": 0.5,
+        "con": 0.478711,
+        "oid": 0.005562
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 7,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "133938408",
+      "username": "krassenstein",
+      "display_name": "Brian Krassenstein",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2095647931797733378/PQKdsQ_F_400x400.jpg",
+      "followers_count": 1008068,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 58.8,
+      "raw_composite": 58.3,
+      "power_score": 58.8,
+      "tier": "Below Average",
+      "median_views": 39925,
+      "ratio_wl": "0-2",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "39.9K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "70.8"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "0.3%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 60.6 dunk score",
+      "subgrades_json": {
+        "ee": 74.5,
+        "rfp": 70.8,
+        "arc": 65.5,
+        "rwl": 21.9,
+        "con": 67.4,
+        "oid": 60.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.049072,
+        "rfp": -0.501716,
+        "arc": 0.439694,
+        "rwl": 0.250719,
+        "con": 0.468735,
+        "oid": 0.002707
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [
+        {
+          "post_id": "2134724509278331132",
+          "url": "https://x.com/krassenstein/status/2134724509278331132",
+          "replies": 173,
+          "likes": 47,
+          "impressions": 46459,
+          "multiple": 3.68,
+          "severity": 2.88,
+          "text": "We are expanding our YouTube presence to include many new political interviews, as well as short political news rundowns"
+        },
+        {
+          "post_id": "2134377371402735753",
+          "url": "https://x.com/krassenstein/status/2134377371402735753",
+          "replies": 123,
+          "likes": 115,
+          "impressions": 16424,
+          "multiple": 1.07,
+          "severity": 1.097,
+          "text": "Trump is a fraud. https://t.co/bDju9IrmWe"
+        }
+      ],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 8,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1356434353623093249",
+      "username": "greg16676935420",
+      "display_name": "greg",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1581014308397502464/NPogKMyk_400x400.jpg",
+      "followers_count": 2077190,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 54.6,
+      "raw_composite": 53.7,
+      "power_score": 54.6,
+      "tier": "Below Average",
+      "median_views": 73201,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "73.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "70.6"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "2.6%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 67.2 dunk score",
+      "subgrades_json": {
+        "ee": 38.5,
+        "rfp": 70.6,
+        "arc": 39.1,
+        "rwl": 65.0,
+        "con": 19.4,
+        "oid": 67.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.015792,
+        "rfp": -0.505338,
+        "arc": 0.367236,
+        "rwl": 0.5,
+        "con": 0.164898,
+        "oid": 0.026493
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 9,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1355945100216573952",
+      "username": "dogeofficialceo",
+      "display_name": "Sir Doge of the Coin \u2694\ufe0f",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1608804759258939392/7z_cf2bb_400x400.jpg",
+      "followers_count": 1698366,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 46.5,
+      "raw_composite": 45.0,
+      "power_score": 46.5,
+      "tier": "Poor",
+      "median_views": 9551,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "9.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "22.6"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "0.0%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 59.8 dunk score",
+      "subgrades_json": {
+        "ee": 31.5,
+        "rfp": 22.6,
+        "arc": 45.1,
+        "rwl": 65.0,
+        "con": 16.9,
+        "oid": 59.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.012501,
+        "rfp": -1.315478,
+        "arc": 0.383641,
+        "rwl": 0.5,
+        "con": 0.141389,
+        "oid": 0.000174
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 10,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1297651178256257024",
+      "username": "AutismCapital",
+      "display_name": "Autism Capital \ud83e\udde9",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2127098801534238720/gltmReaJ_400x400.jpg",
+      "followers_count": 1740147,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 43.8,
+      "raw_composite": 42.1,
+      "power_score": 43.8,
+      "tier": "Poor",
+      "median_views": 7350,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "7.4K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "17.5"
+        },
+        {
+          "label": "Dunk Rate",
+          "value": "0.4%"
+        }
+      ],
+      "top5_subline": "0 dunks \u00b7 60.9 dunk score",
+      "subgrades_json": {
+        "ee": 21.7,
+        "rfp": 17.5,
+        "arc": 48.1,
+        "rwl": 65.0,
+        "con": 12.8,
+        "oid": 60.9
+      },
+      "raw_metrics_json": {
+        "ee": 0.008535,
+        "rfp": -1.438181,
+        "arc": 0.391725,
+        "rwl": 0.5,
+        "con": 0.095394,
+        "oid": 0.003716
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    }
+  ],
+  "unqualified": [],
+  "position_group": "reply-guys",
+  "window_label": "Weekly",
+  "period_label": "Weekly \u00b7 2026-12-15 to 2026-12-22"
+}

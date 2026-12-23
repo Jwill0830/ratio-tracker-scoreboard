@@ -1,0 +1,545 @@
+{
+  "model_version": "v1.2-locked",
+  "position_slug": "brands",
+  "window_type": "weekly",
+  "window_start": "2026-12-15T06:00:00Z",
+  "window_end": "2026-12-22T06:00:00Z",
+  "captured_at": "2026-12-23T07:13:58Z",
+  "position_post_ee_median": 0.005808,
+  "position_normalization": {
+    "ee": {
+      "median": -2.277653,
+      "spread": 0.196394,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": -0.385573,
+      "spread": 0.654742,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.471347,
+      "spread": 0.068876,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.5,
+      "spread": 1.0,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.511563,
+      "spread": 0.11969,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.152381,
+      "spread": 0.20121,
+      "transform": "linear"
+    }
+  },
+  "qualified_count": 9,
+  "unqualified_count": 1,
+  "rankings": [
+    {
+      "rank_position": 1,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1353836358901501952",
+      "username": "AnthropicAI",
+      "display_name": "Anthropic",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_400x400.jpg",
+      "followers_count": 2158688,
+      "qualifying_posts_n": 11,
+      "is_qualified": true,
+      "overall_grade": 76.5,
+      "raw_composite": 80.7,
+      "power_score": 76.5,
+      "tier": "Starter",
+      "median_views": 980157,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "980.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "87.1"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.0% eng/view"
+        }
+      ],
+      "top5_subline": "980.2K views \u00b7 87.1 punch",
+      "subgrades_json": {
+        "ee": 87.5,
+        "rfp": 87.1,
+        "arc": 86.8,
+        "rwl": 65.0,
+        "con": 71.3,
+        "oid": 82.5
+      },
+      "raw_metrics_json": {
+        "ee": 0.010172,
+        "rfp": 0.607234,
+        "arc": 0.573806,
+        "rwl": 0.5,
+        "con": 0.552602,
+        "oid": 0.372727
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 2,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "4398626122",
+      "username": "OpenAI",
+      "display_name": "OpenAI",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_400x400.jpg",
+      "followers_count": 5750761,
+      "qualifying_posts_n": 8,
+      "is_qualified": true,
+      "overall_grade": 75.2,
+      "raw_composite": 80.3,
+      "power_score": 75.2,
+      "tier": "Starter",
+      "median_views": 1218122,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "1.2M"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "82.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.1% eng/view"
+        }
+      ],
+      "top5_subline": "1.2M views \u00b7 82.7 punch",
+      "subgrades_json": {
+        "ee": 88.5,
+        "rfp": 82.7,
+        "arc": 79.6,
+        "rwl": 65.0,
+        "con": 84.8,
+        "oid": 84.1
+      },
+      "raw_metrics_json": {
+        "ee": 0.010717,
+        "rfp": 0.339924,
+        "arc": 0.531392,
+        "rwl": 0.5,
+        "con": 0.666472,
+        "oid": 0.4
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 3,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1542862735",
+      "username": "Ryanair",
+      "display_name": "Ryanair",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2057007555067469824/UkbwnbV8_400x400.jpg",
+      "followers_count": 938423,
+      "qualifying_posts_n": 8,
+      "is_qualified": true,
+      "overall_grade": 70.5,
+      "raw_composite": 73.3,
+      "power_score": 70.5,
+      "tier": "Starter",
+      "median_views": 135701,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "135.7K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "76.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.6% eng/view"
+        }
+      ],
+      "top5_subline": "135.7K views \u00b7 76.7 punch",
+      "subgrades_json": {
+        "ee": 97.3,
+        "rfp": 76.7,
+        "arc": 51.2,
+        "rwl": 65.0,
+        "con": 75.0,
+        "oid": 67.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.025904,
+        "rfp": 0.056044,
+        "arc": 0.424891,
+        "rwl": 0.5,
+        "con": 0.579077,
+        "oid": 0.175
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 4,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "20536157",
+      "username": "Google",
+      "display_name": "Google",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2042749771337564160/AgOFPEL3_400x400.jpg",
+      "followers_count": 31861522,
+      "qualifying_posts_n": 21,
+      "is_qualified": true,
+      "overall_grade": 68.8,
+      "raw_composite": 69.6,
+      "power_score": 68.8,
+      "tier": "Average",
+      "median_views": 832688,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "832.7K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "62.9"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.7% eng/view"
+        }
+      ],
+      "top5_subline": "832.7K views \u00b7 62.9 punch",
+      "subgrades_json": {
+        "ee": 78.5,
+        "rfp": 62.9,
+        "arc": 79.4,
+        "rwl": 65.0,
+        "con": 51.2,
+        "oid": 65.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.007057,
+        "rfp": -0.457294,
+        "arc": 0.530352,
+        "rwl": 0.5,
+        "con": 0.430833,
+        "oid": 0.152381
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 5,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "24742040",
+      "username": "XBOX",
+      "display_name": "XBOX",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2131158521886756864/R73_0nF4_400x400.jpg",
+      "followers_count": 26099495,
+      "qualifying_posts_n": 11,
+      "is_qualified": true,
+      "overall_grade": 63.9,
+      "raw_composite": 63.5,
+      "power_score": 63.9,
+      "tier": "Average",
+      "median_views": 822374,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "822.4K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "64.9"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.4% eng/view"
+        }
+      ],
+      "top5_subline": "822.4K views \u00b7 64.9 punch",
+      "subgrades_json": {
+        "ee": 57.7,
+        "rfp": 64.9,
+        "arc": 62.7,
+        "rwl": 65.0,
+        "con": 88.3,
+        "oid": 49.4
+      },
+      "raw_metrics_json": {
+        "ee": 0.003973,
+        "rfp": -0.389068,
+        "arc": 0.462992,
+        "rwl": 0.5,
+        "con": 0.708185,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 6,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "16573941",
+      "username": "netflix",
+      "display_name": "Netflix",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1996301804053868544/Xrwvbe1q_400x400.jpg",
+      "followers_count": 29365098,
+      "qualifying_posts_n": 50,
+      "is_qualified": true,
+      "overall_grade": 63.7,
+      "raw_composite": 63.6,
+      "power_score": 63.7,
+      "tier": "Average",
+      "median_views": 916397,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "916.4K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "65.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.4% eng/view"
+        }
+      ],
+      "top5_subline": "916.4K views \u00b7 65.0 punch",
+      "subgrades_json": {
+        "ee": 62.1,
+        "rfp": 65.0,
+        "arc": 75.1,
+        "rwl": 65.0,
+        "con": 46.4,
+        "oid": 56.4
+      },
+      "raw_metrics_json": {
+        "ee": 0.004437,
+        "rfp": -0.385573,
+        "arc": 0.51067,
+        "rwl": 0.5,
+        "con": 0.403616,
+        "oid": 0.066
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 7,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "10671602",
+      "username": "PlayStation",
+      "display_name": "PlayStation",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1833447364138299392/AXIZsQe4_400x400.jpg",
+      "followers_count": 44043369,
+      "qualifying_posts_n": 36,
+      "is_qualified": true,
+      "overall_grade": 59.3,
+      "raw_composite": 58.7,
+      "power_score": 59.3,
+      "tier": "Below Average",
+      "median_views": 1365354,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "1.4M"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "65.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.3% eng/view"
+        }
+      ],
+      "top5_subline": "1.4M views \u00b7 65.7 punch",
+      "subgrades_json": {
+        "ee": 51.2,
+        "rfp": 65.7,
+        "arc": 59.7,
+        "rwl": 65.0,
+        "con": 59.8,
+        "oid": 51.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.003389,
+        "rfp": -0.362053,
+        "arc": 0.452784,
+        "rwl": 0.5,
+        "con": 0.480372,
+        "oid": 0.016667
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 8,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "59553554",
+      "username": "Wendys",
+      "display_name": "Wendy\u2019s",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2125660395092213760/uPnYDNQG_400x400.jpg",
+      "followers_count": 3534369,
+      "qualifying_posts_n": 5,
+      "is_qualified": true,
+      "overall_grade": 58.7,
+      "raw_composite": 53.7,
+      "power_score": 58.7,
+      "tier": "Below Average",
+      "median_views": 36847,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "36.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "45.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.5% eng/view"
+        }
+      ],
+      "top5_subline": "36.8K views \u00b7 45.6 punch",
+      "subgrades_json": {
+        "ee": 65.0,
+        "rfp": 45.6,
+        "arc": 30.8,
+        "rwl": 65.0,
+        "con": 65.0,
+        "oid": 49.4
+      },
+      "raw_metrics_json": {
+        "ee": 0.004777,
+        "rfp": -0.999663,
+        "arc": 0.355542,
+        "rwl": 0.5,
+        "con": 0.511563,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 9,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "17230018",
+      "username": "Spotify",
+      "display_name": "Spotify",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1793315484961591301/DiEXUJEV_400x400.jpg",
+      "followers_count": 21572745,
+      "qualifying_posts_n": 14,
+      "is_qualified": true,
+      "overall_grade": 57.6,
+      "raw_composite": 55.5,
+      "power_score": 57.6,
+      "tier": "Below Average",
+      "median_views": 79816,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "79.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "35.3"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.4% eng/view"
+        }
+      ],
+      "top5_subline": "79.8K views \u00b7 35.3 punch",
+      "subgrades_json": {
+        "ee": 55.2,
+        "rfp": 35.3,
+        "arc": 65.0,
+        "rwl": 65.0,
+        "con": 31.2,
+        "oid": 73.2
+      },
+      "raw_metrics_json": {
+        "ee": 0.003737,
+        "rfp": -1.33173,
+        "arc": 0.471347,
+        "rwl": 0.5,
+        "con": 0.312601,
+        "oid": 0.242857
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    }
+  ],
+  "unqualified": [
+    {
+      "rank_position": null,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "13298072",
+      "username": "Tesla",
+      "display_name": "Tesla",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1337607516008501250/6Ggc4S5n_400x400.png",
+      "followers_count": 24896038,
+      "qualifying_posts_n": 4,
+      "is_qualified": false,
+      "overall_grade": null,
+      "raw_composite": null,
+      "power_score": null,
+      "tier": "Not Enough Posts",
+      "status": "not_enough_posts",
+      "median_views": 1256503
+    }
+  ],
+  "position_group": "brands",
+  "window_label": "Weekly",
+  "period_label": "Weekly \u00b7 2026-12-15 to 2026-12-22"
+}

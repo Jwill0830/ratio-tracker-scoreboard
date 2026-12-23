@@ -1,0 +1,475 @@
+{
+  "model_version": "v1.2-locked",
+  "position_slug": "podcasters",
+  "window_type": "weekly",
+  "window_start": "2026-12-15T06:00:00Z",
+  "window_end": "2026-12-22T06:00:00Z",
+  "captured_at": "2026-12-23T07:13:58Z",
+  "position_post_ee_median": 0.0123,
+  "position_normalization": {
+    "ee": {
+      "median": -1.890592,
+      "spread": 0.147598,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": -0.547556,
+      "spread": 0.151878,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.565104,
+      "spread": 0.161559,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.5,
+      "spread": 1.0,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.400372,
+      "spread": 0.145222,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.020588,
+      "spread": 0.037996,
+      "transform": "linear"
+    }
+  },
+  "qualified_count": 7,
+  "unqualified_count": 3,
+  "rankings": [
+    {
+      "rank_position": 1,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1234260054368342016",
+      "username": "theallinpod",
+      "display_name": "The All-In Podcast",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1789812359084519424/hg3j0g2E_400x400.jpg",
+      "followers_count": 615610,
+      "qualifying_posts_n": 10,
+      "is_qualified": true,
+      "overall_grade": 69.6,
+      "raw_composite": 71.5,
+      "power_score": 69.6,
+      "tier": "Average",
+      "median_views": 48809,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "48.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "91.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.3% eng/view"
+        }
+      ],
+      "top5_subline": "48.8K views \u00b7 91.6 punch",
+      "subgrades_json": {
+        "ee": 66.3,
+        "rfp": 91.6,
+        "arc": 59.2,
+        "rwl": 65.0,
+        "con": 63.1,
+        "oid": 84.9
+      },
+      "raw_metrics_json": {
+        "ee": 0.012654,
+        "rfp": -0.23241,
+        "arc": 0.518139,
+        "rwl": 0.5,
+        "con": 0.386265,
+        "oid": 0.07
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 2,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "11740902",
+      "username": "tferriss",
+      "display_name": "Tim Ferriss",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1870217053808013316/n4PstHDj_400x400.jpg",
+      "followers_count": 1988334,
+      "qualifying_posts_n": 7,
+      "is_qualified": true,
+      "overall_grade": 67.8,
+      "raw_composite": 69.4,
+      "power_score": 67.8,
+      "tier": "Average",
+      "median_views": 63997,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "64.0K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "65.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.2% eng/view"
+        }
+      ],
+      "top5_subline": "64.0K views \u00b7 65.0 punch",
+      "subgrades_json": {
+        "ee": 65.0,
+        "rfp": 65.0,
+        "arc": 78.7,
+        "rwl": 65.0,
+        "con": 88.2,
+        "oid": 54.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.012365,
+        "rfp": -0.547556,
+        "arc": 0.695796,
+        "rwl": 0.5,
+        "con": 0.638514,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 3,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "3320010078",
+      "username": "jockowillink",
+      "display_name": "Jocko Willink",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/647606396452646912/WKgBcrEL_400x400.jpg",
+      "followers_count": 975513,
+      "qualifying_posts_n": 12,
+      "is_qualified": true,
+      "overall_grade": 66.7,
+      "raw_composite": 67.3,
+      "power_score": 66.7,
+      "tier": "Average",
+      "median_views": 21141,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "21.1K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "35.4"
+        },
+        {
+          "label": "Efficiency",
+          "value": "4.3% eng/view"
+        }
+      ],
+      "top5_subline": "21.1K views \u00b7 35.4 punch",
+      "subgrades_json": {
+        "ee": 97.3,
+        "rfp": 35.4,
+        "arc": 41.0,
+        "rwl": 65.0,
+        "con": 97.3,
+        "oid": 54.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.042638,
+        "rfp": -0.765723,
+        "arc": 0.377834,
+        "rwl": 0.5,
+        "con": 0.926237,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 4,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "1104564502220161026",
+      "username": "ShawnRyan762",
+      "display_name": "Shawn Ryan",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2119906304059756544/ajbr5lWK_400x400.jpg",
+      "followers_count": 1340646,
+      "qualifying_posts_n": 21,
+      "is_qualified": true,
+      "overall_grade": 66.2,
+      "raw_composite": 66.5,
+      "power_score": 66.2,
+      "tier": "Average",
+      "median_views": 62987,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "63.0K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "80.2"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.1% eng/view"
+        }
+      ],
+      "top5_subline": "63.0K views \u00b7 80.2 punch",
+      "subgrades_json": {
+        "ee": 58.1,
+        "rfp": 80.2,
+        "arc": 51.2,
+        "rwl": 65.0,
+        "con": 60.6,
+        "oid": 93.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.010945,
+        "rfp": -0.408966,
+        "arc": 0.456134,
+        "rwl": 0.5,
+        "con": 0.367719,
+        "oid": 0.114286
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 5,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "27357824",
+      "username": "ChrisWillx",
+      "display_name": "Chris Williamson",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2101704203521441792/mk5eDNlM_400x400.jpg",
+      "followers_count": 611945,
+      "qualifying_posts_n": 23,
+      "is_qualified": true,
+      "overall_grade": 66.0,
+      "raw_composite": 66.2,
+      "power_score": 66.0,
+      "tier": "Average",
+      "median_views": 20184,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "20.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "56.2"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.3% eng/view"
+        }
+      ],
+      "top5_subline": "20.2K views \u00b7 56.2 punch",
+      "subgrades_json": {
+        "ee": 68.3,
+        "rfp": 56.2,
+        "arc": 65.0,
+        "rwl": 65.0,
+        "con": 59.2,
+        "oid": 94.7
+      },
+      "raw_metrics_json": {
+        "ee": 0.013146,
+        "rfp": -0.613698,
+        "arc": 0.565104,
+        "rwl": 0.5,
+        "con": 0.357898,
+        "oid": 0.121739
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 6,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "57797169",
+      "username": "StevenBartlett",
+      "display_name": "Steven Bartlett",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1979133750467305472/d7WuSn42_400x400.jpg",
+      "followers_count": 472109,
+      "qualifying_posts_n": 34,
+      "is_qualified": true,
+      "overall_grade": 65.9,
+      "raw_composite": 66.0,
+      "power_score": 65.9,
+      "tier": "Average",
+      "median_views": 16792,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "16.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "58.4"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.1% eng/view"
+        }
+      ],
+      "top5_subline": "16.8K views \u00b7 58.4 punch",
+      "subgrades_json": {
+        "ee": 61.0,
+        "rfp": 58.4,
+        "arc": 79.1,
+        "rwl": 65.0,
+        "con": 73.0,
+        "oid": 65.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.0115,
+        "rfp": -0.597834,
+        "arc": 0.700675,
+        "rwl": 0.5,
+        "con": 0.464331,
+        "oid": 0.020588
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    },
+    {
+      "rank_position": 7,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "4416456732",
+      "username": "hubermanlab",
+      "display_name": "Andrew D. Huberman, Ph.D.",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1339713932085346306/jDTi4HKH_400x400.jpg",
+      "followers_count": 1921252,
+      "qualifying_posts_n": 11,
+      "is_qualified": true,
+      "overall_grade": 63.7,
+      "raw_composite": 63.2,
+      "power_score": 63.7,
+      "tier": "Average",
+      "median_views": 78692,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "78.7K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "76.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.0% eng/view"
+        }
+      ],
+      "top5_subline": "78.7K views \u00b7 76.7 punch",
+      "subgrades_json": {
+        "ee": 50.5,
+        "rfp": 76.7,
+        "arc": 69.2,
+        "rwl": 65.0,
+        "con": 65.0,
+        "oid": 54.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.009618,
+        "rfp": -0.445116,
+        "arc": 0.601311,
+        "rwl": 0.5,
+        "con": 0.400372,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": [],
+      "status": "graded",
+      "window_type": "weekly"
+    }
+  ],
+  "unqualified": [
+    {
+      "rank_position": null,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "45167431",
+      "username": "patrickbetdavid",
+      "display_name": "Patrick Bet-David",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1745929905575993345/CkfQqk_t_400x400.jpg",
+      "followers_count": 1464792,
+      "qualifying_posts_n": 2,
+      "is_qualified": false,
+      "overall_grade": null,
+      "raw_composite": null,
+      "power_score": null,
+      "tier": "Not Enough Posts",
+      "status": "not_enough_posts",
+      "median_views": 184417
+    },
+    {
+      "rank_position": null,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "427089628",
+      "username": "lexfridman",
+      "display_name": "Lex Fridman",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1854713863817646088/nTmsz7jR_400x400.jpg",
+      "followers_count": 5623840,
+      "qualifying_posts_n": 2,
+      "is_qualified": false,
+      "overall_grade": null,
+      "raw_composite": null,
+      "power_score": null,
+      "tier": "Not Enough Posts",
+      "status": "not_enough_posts",
+      "median_views": 702135
+    },
+    {
+      "rank_position": null,
+      "rank_delta": null,
+      "grade_delta": null,
+      "x_user_id": "19697415",
+      "username": "billmaher",
+      "display_name": "Bill Maher",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2008962573765332992/oi4qQCk7_400x400.jpg",
+      "followers_count": 10081111,
+      "qualifying_posts_n": 1,
+      "is_qualified": false,
+      "overall_grade": null,
+      "raw_composite": null,
+      "power_score": null,
+      "tier": "Not Enough Posts",
+      "status": "not_enough_posts",
+      "median_views": 108638
+    }
+  ],
+  "position_group": "podcasters",
+  "window_label": "Weekly",
+  "period_label": "Weekly \u00b7 2026-12-15 to 2026-12-22"
+}

@@ -22,16 +22,34 @@ export function getPublicBaseUrl() {
   return raw.replace(/\/+$/, '');
 }
 
-export function getGradeTier(grade, isQualified = true) {
+export const STATUS_BADGES = {
+  offseason: { id: 'offseason', label: 'OFFSEASON', display: 'Offseason', subtitle: 'League currently in offseason', fill: '#1E3A5F', text: '#F8FAFC' },
+  pending: { id: 'pending', label: 'PENDING FIRST PULL', display: 'Pending First Pull', subtitle: 'Awaiting first data pull', fill: '#334155', text: '#F8FAFC' },
+  not_enough_posts: { id: 'insufficient', label: 'NOT ENOUGH POSTS', display: 'Not Enough Posts', subtitle: 'Minimum 5 mature posts required', fill: '#334155', text: '#F8FAFC' },
+  not_on_slate: { id: 'not_on_slate', label: 'NOT ON CURRENT SLATE', display: 'Not on Current Slate', subtitle: 'Not in this week\'s graded Top 10 slate', fill: '#334155', text: '#F8FAFC' },
+};
+
+/**
+ * Resolve display status for an account/grade row.
+ * gradeRow may be null (never pulled). account may carry roster_status.
+ */
+export function resolveStatus(gradeRow, account = null) {
+  const rosterStatus = (account && account.roster_status) || (gradeRow && gradeRow.roster_status) || null;
+  const adv = (gradeRow && gradeRow.advanced_metrics_json) || {};
+  if (rosterStatus === 'offseason' || adv.status === 'offseason' || (gradeRow && gradeRow.tier === 'Offseason')) return 'offseason';
+  if (gradeRow && gradeRow.is_qualified && gradeRow.overall_grade !== null && gradeRow.overall_grade !== undefined) return 'graded';
+  if (rosterStatus === 'reserve') return 'not_on_slate';
+  if (!gradeRow || gradeRow.qualifying_posts_n === null || gradeRow.qualifying_posts_n === undefined) return 'pending';
+  return 'not_enough_posts';
+}
+
+export function getGradeTier(grade, isQualified = true, status = null) {
   const tokens = loadTokens();
+  if (status && status !== 'graded' && STATUS_BADGES[status]) {
+    return { ...STATUS_BADGES[status] };
+  }
   if (!isQualified || grade === null || grade === undefined || Number.isNaN(Number(grade))) {
-    return {
-      id: 'insufficient',
-      label: tokens.labels?.status?.insufficientPosts?.toUpperCase() || 'NOT ENOUGH POSTS',
-      display: tokens.labels?.status?.insufficientPosts || 'Not Enough Posts',
-      fill: '#334155',
-      text: '#F8FAFC',
-    };
+    return { ...STATUS_BADGES.not_enough_posts };
   }
   const n = Number(grade);
   for (const tier of tokens.gradeTiers) {
@@ -73,8 +91,13 @@ export function buildFeedCardMetrics(row, positionSlug = '') {
     thirdMetric = { label: 'Ratio Record', value: ratioWl };
   }
 
+  const medianViews = row.median_views === null || row.median_views === undefined
+    ? '—'
+    : (!row.is_qualified && Number(row.median_views) === 0 && !(Number(row.qualifying_posts_n) > 0))
+      ? '—'
+      : formatCompact(row.median_views);
   return [
-    { label: 'Median Views', value: formatCompact(row.median_views || 0) },
+    { label: 'Median Views', value: medianViews },
     { label: 'Reach Punch', value: sub.rfp !== undefined ? Number(sub.rfp).toFixed(1) : '—' },
     thirdMetric,
   ];
