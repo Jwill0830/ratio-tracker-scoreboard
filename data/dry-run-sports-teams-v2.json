@@ -1,0 +1,707 @@
+{
+  "model_version": "v1.2-locked",
+  "position_group": "sports-teams",
+  "window_type": "weekly",
+  "window_start": "2026-12-13T00:00:00Z",
+  "window_end": "2026-12-19T23:59:59Z",
+  "computed_at": "2026-12-22T06:22:00Z",
+  "position_ee_median": 0.013169,
+  "position_stats": {
+    "ee": {
+      "median": -1.903839,
+      "spread": 0.124199,
+      "transform": "log10(ee+0.0005)"
+    },
+    "rfp": {
+      "median": -0.968455,
+      "spread": 0.138281,
+      "transform": "linear"
+    },
+    "arc": {
+      "median": 0.445896,
+      "spread": 0.027575,
+      "transform": "linear"
+    },
+    "rwl": {
+      "median": 0.5,
+      "spread": 1.0,
+      "transform": "linear"
+    },
+    "con": {
+      "median": 0.467198,
+      "spread": 0.128176,
+      "transform": "linear"
+    },
+    "oid": {
+      "median": 0.029167,
+      "spread": 0.018533,
+      "transform": "linear"
+    }
+  },
+  "feed_fallback_rule": "When ratio_wins + ratio_losses == 0, swap 3rd Template A metric from Ratio Record to Efficiency and Template B subline from 0-0 ratio to Reach Punch.",
+  "rankings": [
+    {
+      "rank_position": 1,
+      "x_user_id": "33583496",
+      "username": "Chiefs",
+      "display_name": "Kansas City Chiefs",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2007106813859184640/FWg8XWsT_400x400.jpg",
+      "followers_count": 2607491,
+      "qualifying_posts_n": 24,
+      "is_qualified": true,
+      "overall_grade": 80.2,
+      "raw_composite": 82.8,
+      "power_score": 80.2,
+      "tier": "All-Pro",
+      "median_views": 50936,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "50.9K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "87.9"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.2% eng/view"
+        }
+      ],
+      "top5_subline": "50.9K views \u00b7 87.9 punch",
+      "subgrades_json": {
+        "ee": 91.8,
+        "rfp": 87.9,
+        "arc": 81.1,
+        "rwl": 65.0,
+        "con": 87.1,
+        "oid": 65.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.022299,
+        "rfp": -0.74676,
+        "arc": 0.473008,
+        "rwl": 0.5,
+        "con": 0.661383,
+        "oid": 0.029167
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 2,
+      "x_user_id": "20346956",
+      "username": "Lakers",
+      "display_name": "Los Angeles Lakers",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2132885356345425920/VznRWsBn_400x400.jpg",
+      "followers_count": 11843385,
+      "qualifying_posts_n": 24,
+      "is_qualified": true,
+      "overall_grade": 77.0,
+      "raw_composite": 79.0,
+      "power_score": 77.0,
+      "tier": "Starter",
+      "median_views": 73781,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "73.8K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "38.7"
+        },
+        {
+          "label": "Efficiency",
+          "value": "3.3% eng/view"
+        }
+      ],
+      "top5_subline": "73.8K views \u00b7 38.7 punch",
+      "subgrades_json": {
+        "ee": 97.2,
+        "rfp": 38.7,
+        "arc": 82.8,
+        "rwl": 65.0,
+        "con": 85.2,
+        "oid": 87.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.032882,
+        "rfp": -1.14451,
+        "arc": 0.476779,
+        "rwl": 0.5,
+        "con": 0.6374,
+        "oid": 0.058333
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 3,
+      "x_user_id": "18139461",
+      "username": "celtics",
+      "display_name": "Boston Celtics",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2131882637216165888/WxjmYMkp_400x400.jpg",
+      "followers_count": 3956053,
+      "qualifying_posts_n": 24,
+      "is_qualified": true,
+      "overall_grade": 75.5,
+      "raw_composite": 77.3,
+      "power_score": 75.5,
+      "tier": "Starter",
+      "median_views": 41747,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "41.7K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "62.4"
+        },
+        {
+          "label": "Efficiency",
+          "value": "2.8% eng/view"
+        }
+      ],
+      "top5_subline": "41.7K views \u00b7 62.4 punch",
+      "subgrades_json": {
+        "ee": 95.5,
+        "rfp": 62.4,
+        "arc": 68.5,
+        "rwl": 65.0,
+        "con": 86.6,
+        "oid": 65.0
+      },
+      "raw_metrics_json": {
+        "ee": 0.027884,
+        "rfp": -0.987048,
+        "arc": 0.450907,
+        "rwl": 0.5,
+        "con": 0.655358,
+        "oid": 0.029167
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 4,
+      "x_user_id": "25545388",
+      "username": "Vikings",
+      "display_name": "Minnesota Vikings",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2134869679956971520/J1-tTpXS_400x400.jpg",
+      "followers_count": 1518216,
+      "qualifying_posts_n": 25,
+      "is_qualified": true,
+      "overall_grade": 71.1,
+      "raw_composite": 72.1,
+      "power_score": 71.1,
+      "tier": "Starter",
+      "median_views": 45516,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "45.5K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "94.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.2% eng/view"
+        }
+      ],
+      "top5_subline": "45.5K views \u00b7 94.8 punch",
+      "subgrades_json": {
+        "ee": 64.2,
+        "rfp": 94.8,
+        "arc": 65.0,
+        "rwl": 65.0,
+        "con": 79.7,
+        "oid": 63.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.011832,
+        "rfp": -0.595969,
+        "arc": 0.445896,
+        "rwl": 0.5,
+        "con": 0.5796,
+        "oid": 0.028
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 5,
+      "x_user_id": "39367703",
+      "username": "Mets",
+      "display_name": "New York Mets",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2117318618186682368/xbGAfJqm_400x400.jpg",
+      "followers_count": 1554685,
+      "qualifying_posts_n": 10,
+      "is_qualified": true,
+      "overall_grade": 68.1,
+      "raw_composite": 69.3,
+      "power_score": 68.1,
+      "tier": "Average",
+      "median_views": 31252,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "31.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "86.4"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.2% eng/view"
+        }
+      ],
+      "top5_subline": "31.3K views \u00b7 86.4 punch",
+      "subgrades_json": {
+        "ee": 63.4,
+        "rfp": 86.4,
+        "arc": 76.7,
+        "rwl": 65.0,
+        "con": 76.7,
+        "oid": 32.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.011691,
+        "rfp": -0.768011,
+        "arc": 0.464495,
+        "rwl": 0.5,
+        "con": 0.553652,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 6,
+      "x_user_id": "14872237",
+      "username": "realmadrid",
+      "display_name": "Real Madrid C.F.",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2120806249415557120/WHlFqsti_400x400.jpg",
+      "followers_count": 49520804,
+      "qualifying_posts_n": 24,
+      "is_qualified": true,
+      "overall_grade": 66.6,
+      "raw_composite": 66.9,
+      "power_score": 66.6,
+      "tier": "Average",
+      "median_views": 301193,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "301.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "51.2"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.5% eng/view"
+        }
+      ],
+      "top5_subline": "301.2K views \u00b7 51.2 punch",
+      "subgrades_json": {
+        "ee": 77.8,
+        "rfp": 51.2,
+        "arc": 62.9,
+        "rwl": 65.0,
+        "con": 65.0,
+        "oid": 76.7
+      },
+      "raw_metrics_json": {
+        "ee": 0.014933,
+        "rfp": -1.061724,
+        "arc": 0.442832,
+        "rwl": 0.5,
+        "con": 0.467198,
+        "oid": 0.041667
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 7,
+      "x_user_id": "558797310",
+      "username": "ManUtd",
+      "display_name": "Manchester United",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2121219812021977088/Bs9k7-xc_400x400.png",
+      "followers_count": 38140689,
+      "qualifying_posts_n": 24,
+      "is_qualified": true,
+      "overall_grade": 65.2,
+      "raw_composite": 65.2,
+      "power_score": 65.2,
+      "tier": "Average",
+      "median_views": 357347,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "357.3K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "75.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.3% eng/view"
+        }
+      ],
+      "top5_subline": "357.3K views \u00b7 75.0 punch",
+      "subgrades_json": {
+        "ee": 68.3,
+        "rfp": 75.0,
+        "arc": 50.8,
+        "rwl": 65.0,
+        "con": 54.9,
+        "oid": 92.6
+      },
+      "raw_metrics_json": {
+        "ee": 0.012618,
+        "rfp": -0.89109,
+        "arc": 0.42674,
+        "rwl": 0.5,
+        "con": 0.403433,
+        "oid": 0.070833
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 8,
+      "x_user_id": "31126587",
+      "username": "Patriots",
+      "display_name": "New England Patriots",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2132509218229956608/csuWTlJI_400x400.jpg",
+      "followers_count": 4394921,
+      "qualifying_posts_n": 25,
+      "is_qualified": true,
+      "overall_grade": 65.0,
+      "raw_composite": 65.0,
+      "power_score": 65.0,
+      "tier": "Average",
+      "median_views": 47649,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "47.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "65.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.2% eng/view"
+        }
+      ],
+      "top5_subline": "47.6K views \u00b7 65.0 punch",
+      "subgrades_json": {
+        "ee": 65.0,
+        "rfp": 65.0,
+        "arc": 78.2,
+        "rwl": 65.0,
+        "con": 67.7,
+        "oid": 32.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.011978,
+        "rfp": -0.968455,
+        "arc": 0.467263,
+        "rwl": 0.5,
+        "con": 0.485099,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 9,
+      "x_user_id": "713143",
+      "username": "chargers",
+      "display_name": "Los Angeles Chargers",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2130351373388775424/ii_r53fk_400x400.jpg",
+      "followers_count": 1087964,
+      "qualifying_posts_n": 25,
+      "is_qualified": true,
+      "overall_grade": 61.5,
+      "raw_composite": 60.9,
+      "power_score": 61.5,
+      "tier": "Average",
+      "median_views": 27119,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "27.1K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "90.8"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.1% eng/view"
+        }
+      ],
+      "top5_subline": "27.1K views \u00b7 90.8 punch",
+      "subgrades_json": {
+        "ee": 59.8,
+        "rfp": 90.8,
+        "arc": 40.8,
+        "rwl": 65.0,
+        "con": 56.4,
+        "oid": 63.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.011077,
+        "rfp": -0.697849,
+        "arc": 0.413666,
+        "rwl": 0.5,
+        "con": 0.412498,
+        "oid": 0.028
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 10,
+      "x_user_id": "180503626",
+      "username": "Eagles",
+      "display_name": "Philadelphia Eagles",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2135057834085642241/aHRiLa4g_400x400.jpg",
+      "followers_count": 3727282,
+      "qualifying_posts_n": 25,
+      "is_qualified": true,
+      "overall_grade": 61.1,
+      "raw_composite": 60.5,
+      "power_score": 61.1,
+      "tier": "Average",
+      "median_views": 41996,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "42.0K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "65.9"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.0% eng/view"
+        }
+      ],
+      "top5_subline": "42.0K views \u00b7 65.9 punch",
+      "subgrades_json": {
+        "ee": 50.8,
+        "rfp": 65.9,
+        "arc": 81.8,
+        "rwl": 65.0,
+        "con": 37.4,
+        "oid": 75.3
+      },
+      "raw_metrics_json": {
+        "ee": 0.009732,
+        "rfp": -0.962475,
+        "arc": 0.474515,
+        "rwl": 0.5,
+        "con": 0.296037,
+        "oid": 0.04
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 11,
+      "x_user_id": "8824902",
+      "username": "dallascowboys",
+      "display_name": "Dallas Cowboys",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2047411798953857024/QaW_Sgph_400x400.jpg",
+      "followers_count": 4145864,
+      "qualifying_posts_n": 22,
+      "is_qualified": true,
+      "overall_grade": 57.7,
+      "raw_composite": 56.4,
+      "power_score": 57.7,
+      "tier": "Below Average",
+      "median_views": 44083,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "44.1K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "63.3"
+        },
+        {
+          "label": "Efficiency",
+          "value": "0.9% eng/view"
+        }
+      ],
+      "top5_subline": "44.1K views \u00b7 63.3 punch",
+      "subgrades_json": {
+        "ee": 46.6,
+        "rfp": 63.3,
+        "arc": 63.0,
+        "rwl": 65.0,
+        "con": 46.7,
+        "oid": 67.7
+      },
+      "raw_metrics_json": {
+        "ee": 0.00918,
+        "rfp": -0.980697,
+        "arc": 0.443023,
+        "rwl": 0.5,
+        "con": 0.353772,
+        "oid": 0.031818
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 12,
+      "x_user_id": "26270913",
+      "username": "warriors",
+      "display_name": "Golden State Warriors",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2045535368523685888/eGKVqn6X_400x400.jpg",
+      "followers_count": 8333532,
+      "qualifying_posts_n": 25,
+      "is_qualified": true,
+      "overall_grade": 56.8,
+      "raw_composite": 55.4,
+      "power_score": 56.8,
+      "tier": "Below Average",
+      "median_views": 63162,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "63.2K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "48.0"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.2% eng/view"
+        }
+      ],
+      "top5_subline": "63.2K views \u00b7 48.0 punch",
+      "subgrades_json": {
+        "ee": 65.2,
+        "rfp": 48.0,
+        "arc": 59.3,
+        "rwl": 65.0,
+        "con": 51.5,
+        "oid": 32.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.012015,
+        "rfp": -1.082249,
+        "arc": 0.437938,
+        "rwl": 0.5,
+        "con": 0.382915,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    },
+    {
+      "rank_position": 13,
+      "x_user_id": "20265254",
+      "username": "nyknicks",
+      "display_name": "NEW YORK KNICKS",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1658870821010407426/oct0ADoq_400x400.jpg",
+      "followers_count": 2677480,
+      "qualifying_posts_n": 25,
+      "is_qualified": true,
+      "overall_grade": 56.6,
+      "raw_composite": 55.2,
+      "power_score": 56.6,
+      "tier": "Below Average",
+      "median_views": 30554,
+      "ratio_wl": "0-0",
+      "feed_card_metrics": [
+        {
+          "label": "Median Views",
+          "value": "30.6K"
+        },
+        {
+          "label": "Reach Punch",
+          "value": "63.6"
+        },
+        {
+          "label": "Efficiency",
+          "value": "1.0% eng/view"
+        }
+      ],
+      "top5_subline": "30.6K views \u00b7 63.6 punch",
+      "subgrades_json": {
+        "ee": 54.5,
+        "rfp": 63.6,
+        "arc": 59.5,
+        "rwl": 65.0,
+        "con": 52.0,
+        "oid": 32.8
+      },
+      "raw_metrics_json": {
+        "ee": 0.010263,
+        "rfp": -0.978499,
+        "arc": 0.438269,
+        "rwl": 0.5,
+        "con": 0.385579,
+        "oid": 0.0
+      },
+      "advanced_metrics_json": {},
+      "classic_ratios": []
+    }
+  ],
+  "not_enough_posts": [
+    {
+      "rank_position": null,
+      "x_user_id": "40927173",
+      "username": "Yankees",
+      "display_name": "New York Yankees",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/1853415774305579008/G6w4o3gX_400x400.jpg",
+      "followers_count": 4051156,
+      "qualifying_posts_n": 1,
+      "is_qualified": false,
+      "overall_grade": null,
+      "tier": "Not Enough Posts"
+    },
+    {
+      "rank_position": null,
+      "x_user_id": "23043294",
+      "username": "Dodgers",
+      "display_name": "Los Angeles Dodgers",
+      "profile_image_url_400": "https://pbs.twimg.com/profile_images/2114813215645532161/Rjun4izs_400x400.jpg",
+      "followers_count": 3160347,
+      "qualifying_posts_n": 1,
+      "is_qualified": false,
+      "overall_grade": null,
+      "tier": "Not Enough Posts"
+    }
+  ]
+}

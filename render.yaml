@@ -1,0 +1,42 @@
+# XFocus Web Platform — Render Blueprint (Option B Locked: ~$6.30/mo pre-launch)
+# DO NOT DEPLOY until local verification passes and Jack gives paid provisioning sign-off.
+services:
+  - type: web
+    name: xfocus-web
+    runtime: node
+    region: oregon
+    branch: main
+    plan: free # PUBLIC LAUNCH SWITCH: change to 0.5c-512mb ($7/mo) for Option A (zero cold starts)
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    domains:
+      - xfocushq.com
+      - www.xfocushq.com
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: xfocus-db
+          property: connectionString
+      - key: PUBLIC_BASE_URL
+        value: https://xfocushq.com
+      - key: LITE_GRADE_DAILY_CAP
+        value: "150"
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: SCOUT_API_KEY
+        sync: false
+      - key: ANALYST_API_KEY
+        sync: false
+      - key: IP_HASH_SALT
+        generateValue: true
+
+databases:
+  - name: xfocus-db
+    region: oregon
+    plan: 0.1c-256mb # $6/mo + ~$0.30/mo (1 GB) — permanent Managed PostgreSQL
+    databaseName: xfocus
+    user: xfocus_app
+    postgresMajorVersion: "16"
