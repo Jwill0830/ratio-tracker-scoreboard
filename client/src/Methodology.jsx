@@ -13,7 +13,7 @@ const PILLARS = [
   },
   {
     name: 'Ratio & Dunk Record',
-    body: 'Classic ratio losses (Replies greater than Likes, with at least 100 replies) versus verified dunk wins (at least 250 reply likes and at least 1.25× the parent post’s likes). A mega-replier guardrail holds any dunk where the replier has more than 10× the parent account’s followers for editorial review.',
+    body: 'Classic ratio losses (Replies greater than Likes, with at least 100 replies) versus verified dunk wins (at least 250 reply likes and at least 1.25× the parent post’s likes). A dunk by a replier with more than 10× the original account’s followers is held for review by the XFocus desk before it counts.',
   },
   {
     name: 'Consistency',
@@ -21,7 +21,7 @@ const PILLARS = [
   },
   {
     name: 'Original Impact & Depth',
-    body: 'Bookmark and repost conversion per like — how shareable and save-worthy the content is.',
+    body: 'Bookmark and repost conversion per like: how shareable and save-worthy the content is.',
   },
 ];
 
@@ -53,14 +53,13 @@ const TIERS = [
 export default function Methodology() {
   return (
     <section className="card methodology">
-      <h1 className="display-font methodology-title">XFocus Methodology (v1.2-locked)</h1>
+      <h1 className="display-font methodology-title">How XFocus Grades Accounts</h1>
       <p className="methodology-lead">
-        Every account is graded on a transparent 0–100 scale against peers in its own Position Group.
-        A score of <strong>65.0</strong> is the position average. Follower count never buys #1, and there are
-        zero subjective overrides and zero AI/LLM sentiment adjustments.
+        Every account is graded on a 0–100 scale against the other accounts in its own position group.
+        A score of <strong>65.0</strong> is the position average. Follower count never buys the #1 spot. Every grade is built strictly from public X engagement data: no opinion, no manual overrides, and no political bias.
       </p>
 
-      <h2 className="display-font methodology-h2">1. What We Track (Data Collection &amp; Eligibility)</h2>
+      <h2 className="display-font methodology-h2">1. What We Track</h2>
       <dl className="methodology-list">
         <div>
           <dt>Source</dt>
@@ -101,7 +100,7 @@ export default function Methodology() {
 
       <h2 className="display-font methodology-h2">2. The 6 Grading Pillars (What Constitutes a Grade)</h2>
       <p className="methodology-copy">
-        A grade is the combination of six quantitative pillars. Each pillar is scored on its own, then blended with the weights for that Position Group.
+        A grade is the combination of six pillars. Each pillar is scored on its own, then blended with the weights for that position group.
       </p>
       <div className="methodology-pillars">
         {PILLARS.map((pillar) => (
@@ -116,7 +115,7 @@ export default function Methodology() {
       <dl className="methodology-list">
         <div>
           <dt>Position-relative scoring</dt>
-          <dd>Every account is graded against peers in its own Position Group, never against a one-size-fits-all global curve.</dd>
+          <dd>Every account is graded against the other accounts in its own position group, never against a one-size-fits-all global curve.</dd>
         </div>
         <div>
           <dt>65.0 = position average</dt>
@@ -127,7 +126,7 @@ export default function Methodology() {
         </div>
       </dl>
 
-      <p className="methodology-copy">Position-specific weights for the v1.2-locked grading engine</p>
+      <p className="methodology-copy">How much each pillar counts in each position group</p>
       <div className="methodology-table-wrap">
         <table className="methodology-table">
           <thead>
@@ -166,7 +165,7 @@ export default function Methodology() {
 
       <h2 className="display-font methodology-h2" id="opt-out">Opt out</h2>
       <p className="methodology-copy">
-        Account owners can request removal from XFocus tracking and on-demand Lite Grades. Use the opt-out request on this site, or contact @XFocusHQ.
+        Account owners can request removal from XFocus tracking and on-demand Lite Grades. Contact @XFocusHQ to request removal.
       </p>
     </section>
   );

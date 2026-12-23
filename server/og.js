@@ -178,7 +178,7 @@ export function renderAccountCardSvg(account, gradeRow, options = {}) {
   ${tilesSvg}
 
   <!-- Footer -->
-  <text x="56" y="624" fill="${c.text.muted}" font-family="Inter, sans-serif" font-size="20" font-weight="500">${esc(anchor)}  ·  v1.2-locked</text>
+  <text x="56" y="624" fill="${c.text.muted}" font-family="Inter, sans-serif" font-size="20" font-weight="500">${esc(anchor)}  ·  @XFocusHQ</text>
   <text x="1144" y="624" text-anchor="end" fill="${c.brand.emerald}" font-family="Inter, sans-serif" font-size="20" font-weight="600">${esc(footerUrl)}</text>
 </svg>`;
 }
