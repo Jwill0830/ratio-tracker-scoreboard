@@ -16,7 +16,7 @@ function fmtNum(n) {
 
 const STATUS_TEXT = {
   offseason: 'Offseason',
-  pending: 'Pending First Pull',
+  pending: 'Not Graded Yet',
   not_enough_posts: 'Not Enough Posts',
   not_on_slate: 'Not on Current Slate',
 };
@@ -40,7 +40,7 @@ function GradeBadge({ grade, isQualified, tierBadge, status }) {
   const text = tierBadge?.text || '#F8FAFC';
   const graded = isQualified && grade !== null && grade !== undefined && (!status || status === 'graded');
   const label = graded ? Number(grade).toFixed(1) : '—';
-  const tierLabel = graded ? (tierBadge?.label || 'UNGRADED') : (tierBadge?.label || (STATUS_TEXT[status] || 'Pending First Pull').toUpperCase());
+  const tierLabel = graded ? (tierBadge?.label || 'UNGRADED') : (tierBadge?.label || (STATUS_TEXT[status] || 'Not Graded Yet').toUpperCase());
   return (
     <span className="grade-pill tabular" style={{ background: fill, color: text }}>
       {label}
@@ -97,7 +97,7 @@ function LeaderboardRows({ entries, onNav, isGlobal = false }) {
                 : statusOf(e) === 'offseason'
                   ? `${fmtNum(e.followers_count)} followers · League currently in offseason`
                   : statusOf(e) === 'pending'
-                    ? `${fmtNum(e.followers_count)} followers · Pending first pull`
+                    ? `${fmtNum(e.followers_count)} followers · Not graded yet`
                     : statusOf(e) === 'not_on_slate'
                       ? `${fmtNum(e.followers_count)} followers · Not on current graded slate`
                       : `${e.qualifying_posts_n} mature posts · ${fmtNum(e.followers_count)} followers · Not Enough Posts`}
@@ -204,7 +204,7 @@ export default function App() {
           <>
             <section className="hero">
               <h1>PRO-GRADE ANALYTICS FOR X.</h1>
-              <p>0–100 grades across 13 position groups and 130 in-season tracked accounts. Signal over follower count — anchored at <strong>65 = position avg</strong>.</p>
+              <p>0–100 grades across 13 position groups and 130 in-season tracked accounts. Signal over follower count, anchored at <strong>65 = position avg</strong>.</p>
               <form className="grade-form" onSubmit={submitGradeLookup}>
                 <input className="input" placeholder="Grade any X handle (e.g. Chiefs, tobi, sama)" value={handleInput} onChange={(e) => setHandleInput(e.target.value)} />
                 <button className="btn" type="submit">Grade Handle</button>
@@ -236,7 +236,7 @@ export default function App() {
                         <a href={`/positions/${p.slug}`} onClick={(e) => { e.preventDefault(); onNav(`/positions/${p.slug}`); }}>{p.display_name}</a>
                         <span className="muted" style={{ fontSize: 11 }}>{p.window_type === 'rolling_30d' ? 'Rolling 30 days' : 'This week'}</span>
                       </div>
-                      {p.top.length === 0 && <div className="muted">Pending first pull</div>}
+                      {p.top.length === 0 && <div className="muted">Not graded yet</div>}
                       {p.top.map((t, i) => (
                         <a key={t.x_user_id} className="top5-row" href={`/u/${t.username}`} onClick={(e) => { e.preventDefault(); onNav(`/u/${t.username}`); }}>
                           <span className="rank-num tabular">#{t.rank_position || i + 1}</span>
@@ -306,7 +306,7 @@ export default function App() {
                     <div className="hero-grade-num tabular" style={{ color: profile.latest_grade?.tier_badge?.fill || '#94A3B8' }}>
                       {profile.latest_grade?.is_qualified ? Number(profile.latest_grade.overall_grade).toFixed(1) : '—'}
                     </div>
-                    <div className="muted" style={{ fontWeight: 700 }}>{profile.latest_grade?.is_qualified ? profile.latest_grade?.tier_badge?.label : (profile.status_badge?.label || profile.latest_grade?.tier_badge?.label || 'PENDING FIRST PULL')}</div>
+                    <div className="muted" style={{ fontWeight: 700 }}>{profile.latest_grade?.is_qualified ? profile.latest_grade?.tier_badge?.label : (profile.status_badge?.label || profile.latest_grade?.tier_badge?.label || 'NOT GRADED YET')}</div>
                     {!profile.latest_grade?.is_qualified && (profile.status_badge?.subtitle || profile.latest_grade?.tier_badge?.subtitle) && (
                       <div className="muted" style={{ fontSize: 11 }}>{profile.status_badge?.subtitle || profile.latest_grade?.tier_badge?.subtitle}</div>
                     )}
@@ -340,7 +340,7 @@ export default function App() {
 
                     {profile.latest_grade.is_qualified && profile.latest_grade.subgrades_json && (
                       <>
-                        <div className="section-title"><h2>6-METRIC WEB BREAKDOWN</h2><span className="muted">65 = position avg</span></div>
+                        <div className="section-title"><h2>6-METRIC BREAKDOWN</h2><span className="muted">65 = position avg</span></div>
                         <div className="metrics-grid metrics-grid-3">
                           {Object.entries(profile.latest_grade.subgrades_json).map(([k, v]) => (
                             <div className="metric-tile" key={k}>
@@ -374,10 +374,10 @@ export default function App() {
         {gradeMatch && (
           <section className="card">
             <h1 className="display-font" style={{ marginTop: 0, fontSize: 38 }}>LITE GRADE: @{gradeMatch[1]}</h1>
-            {loading && <div className="muted">Checking roster & cache...</div>}
+            {loading && <div className="muted">Looking up this grade...</div>}
             {!loading && liteResult?.status === 'ready' && (
               <>
-                <p className="muted">Source: {liteResult.source === 'roster' ? 'Official XFocus roster (instant)' : '24h Lite Grade cache'}</p>
+                <p className="muted">Source: {liteResult.source === 'roster' ? 'XFocus weekly rankings' : 'Recent on-demand grade'}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
                   <GradeBadge grade={liteResult.grade?.overall_grade} isQualified={liteResult.grade?.is_qualified} tierBadge={liteResult.grade?.tier_badge} />
                   {liteResult.source === 'roster' && (
@@ -408,10 +408,10 @@ export default function App() {
           <section>
             <div className="section-title">
               <h2>RATIO & DUNK HALL OF FAME</h2>
-              <span className="muted">Editorial mega-replier guardrail active (&gt;10× follower ratio requires review)</span>
+              <span className="muted">Replies from accounts more than 10× larger are reviewed before they count as dunks</span>
             </div>
             {highlights.length === 0 ? (
-              <div className="card muted">No verified public ratios published yet. Pending highlights flagged under the mega-replier guardrail stay held until editorial review.</div>
+              <div className="card muted">No verified ratios published yet. Check back soon.</div>
             ) : (
               <div className="board-list">
                 {highlights.map((h) => (

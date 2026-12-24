@@ -24,7 +24,7 @@ export function getPublicBaseUrl() {
 
 export const STATUS_BADGES = {
   offseason: { id: 'offseason', label: 'OFFSEASON', display: 'Offseason', subtitle: 'League currently in offseason', fill: '#1E3A5F', text: '#F8FAFC' },
-  pending: { id: 'pending', label: 'PENDING FIRST PULL', display: 'Pending First Pull', subtitle: 'Awaiting first data pull', fill: '#334155', text: '#F8FAFC' },
+  pending: { id: 'pending', label: 'NOT GRADED YET', display: 'Not Graded Yet', subtitle: 'Grade coming soon', fill: '#334155', text: '#F8FAFC' },
   not_enough_posts: { id: 'insufficient', label: 'NOT ENOUGH POSTS', display: 'Not Enough Posts', subtitle: 'Minimum 5 mature posts required', fill: '#334155', text: '#F8FAFC' },
   not_on_slate: { id: 'not_on_slate', label: 'NOT ON CURRENT SLATE', display: 'Not on Current Slate', subtitle: 'Not in this week\'s graded Top 10 slate', fill: '#334155', text: '#F8FAFC' },
 };
